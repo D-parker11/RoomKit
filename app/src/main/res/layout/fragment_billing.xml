@@ -66,7 +66,7 @@
                     android:layout_width="@dimen/roomkit_touch_target"
                     android:layout_height="@dimen/roomkit_action_height"
                     android:background="?attr/selectableItemBackgroundBorderless"
-                    android:contentDescription="Previous month"
+                    android:contentDescription="@string/rpt_previous"
                     android:padding="@dimen/roomkit_size_13"
                     android:src="@drawable/ic_rb_left"
                     app:tint="@color/roomkit_text_primary" />
@@ -91,7 +91,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="sans-serif"
-                        android:text="November 2026"
+                        android:text="@string/rpt_month_placeholder"
                         android:textColor="@color/roomkit_text_primary"
                         android:textSize="@dimen/roomkit_text_16"
                         android:textStyle="bold" />
@@ -102,7 +102,7 @@
                     android:layout_width="@dimen/roomkit_touch_target"
                     android:layout_height="@dimen/roomkit_action_height"
                     android:background="?attr/selectableItemBackgroundBorderless"
-                    android:contentDescription="Next month"
+                    android:contentDescription="@string/rpt_next"
                     android:padding="@dimen/roomkit_size_13"
                     android:src="@drawable/ic_rb_right"
                     app:tint="@color/roomkit_text_primary" />

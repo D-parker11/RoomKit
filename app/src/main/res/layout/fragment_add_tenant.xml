@@ -22,7 +22,7 @@
             android:layout_alignParentStart="true"
             android:layout_centerVertical="true"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Back"
+            android:contentDescription="@string/roomkit_back"
             android:padding="@dimen/roomkit_size_8"
             android:src="@drawable/ic_arrow_back"
             app:tint="@color/roomkit_primary" />
@@ -40,7 +40,7 @@
                 style="@style/TextAppearance.RoomKit.ScreenTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Add Tenant"
+                android:text="@string/roomkit_add_tenant"
                 android:textColor="@color/roomkit_text_primary"
                 android:textSize="@dimen/roomkit_text_22" />
 
@@ -50,7 +50,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/roomkit_stroke_width_focused"
-                android:text="Create a tenant profile"
+                android:text="@string/roomkit_create_a_tenant_profile"
                 android:textColor="@color/roomkit_text_secondary"
                 android:textSize="@dimen/roomkit_text_13" />
         </LinearLayout>
@@ -78,7 +78,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/roomkit_size_8"
-                android:text="PERSONAL INFORMATION" />
+                android:text="@string/roomkit_personal_information" />
 
             <com.google.android.material.card.MaterialCardView
                 style="@style/Widget.RoomKit.Card"
@@ -101,7 +101,7 @@
                         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="Full Name"
+                        android:hint="@string/roomkit_full_name"
                         app:boxCornerRadiusBottomEnd="@dimen/roomkit_button_radius_compact"
                         app:boxCornerRadiusBottomStart="@dimen/roomkit_button_radius_compact"
                         app:boxCornerRadiusTopEnd="@dimen/roomkit_button_radius_compact"
@@ -129,7 +129,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/roomkit_size_8"
-                        android:hint="Phone Number"
+                        android:hint="@string/roomkit_phone_number"
                         app:boxCornerRadiusBottomEnd="@dimen/roomkit_button_radius_compact"
                         app:boxCornerRadiusBottomStart="@dimen/roomkit_button_radius_compact"
                         app:boxCornerRadiusTopEnd="@dimen/roomkit_button_radius_compact"
@@ -138,7 +138,7 @@
                         app:boxStrokeWidth="@dimen/roomkit_stroke_width"
                         app:boxStrokeWidthFocused="@dimen/roomkit_stroke_width_focused"
                         app:errorEnabled="true"
-                        app:helperText="Used to find this tenant later"
+                        app:helperText="@string/roomkit_tenant_phone_hint"
                         app:startIconDrawable="@drawable/ic_phone"
                         app:startIconTint="@color/roomkit_text_muted">
 
@@ -160,7 +160,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/roomkit_size_8"
-                        android:hint="ID / Passport"
+                        android:hint="@string/roomkit_id_passport"
                         app:boxCornerRadiusBottomEnd="@dimen/roomkit_button_radius_compact"
                         app:boxCornerRadiusBottomStart="@dimen/roomkit_button_radius_compact"
                         app:boxCornerRadiusTopEnd="@dimen/roomkit_button_radius_compact"
@@ -168,7 +168,7 @@
                         app:boxStrokeColor="@color/roomkit_primary"
                         app:boxStrokeWidth="@dimen/roomkit_stroke_width"
                         app:boxStrokeWidthFocused="@dimen/roomkit_stroke_width_focused"
-                        app:helperText="Optional but useful for duplicate checking">
+                        app:helperText="@string/roomkit_identity_duplicate_check_hint">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etIdPassport"
@@ -188,7 +188,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/roomkit_size_8"
-                        android:hint="Notes / Remarks"
+                        android:hint="@string/roomkit_notes_remarks"
                         app:boxCornerRadiusBottomEnd="@dimen/roomkit_button_radius_compact"
                         app:boxCornerRadiusBottomStart="@dimen/roomkit_button_radius_compact"
                         app:boxCornerRadiusTopEnd="@dimen/roomkit_button_radius_compact"
@@ -219,7 +219,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/roomkit_control_height"
                 android:layout_marginTop="@dimen/roomkit_spacing_xxl"
-                android:text="Save Tenant"
+                android:text="@string/roomkit_save_tenant"
                 android:textAllCaps="false"
                 android:textSize="@dimen/roomkit_text_16"
                 android:textStyle="bold"

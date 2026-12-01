@@ -43,7 +43,7 @@
                 android:includeFontPadding="false"
                 android:paddingHorizontal="@dimen/roomkit_size_10"
                 android:paddingVertical="@dimen/roomkit_size_5"
-                android:text="Occupied"
+                android:text="@string/rp_occupied"
                 android:textColor="@color/roomkit_green_700"
                 android:textSize="@dimen/roomkit_text_12"
                 android:textStyle="bold"
@@ -54,7 +54,7 @@
                 android:layout_width="@dimen/roomkit_card_radius_medium"
                 android:layout_height="@dimen/roomkit_card_radius_medium"
                 android:layout_marginStart="@dimen/roomkit_size_8"
-                android:contentDescription="Open details"
+                android:contentDescription="@string/roomkit_open_details"
                 android:src="@drawable/ic_chevron_right"
                 app:tint="@color/roomkit_text_muted" />
         </LinearLayout>
@@ -102,7 +102,7 @@
                 <ImageView
                     android:layout_width="@dimen/roomkit_size_16"
                     android:layout_height="@dimen/roomkit_size_16"
-                    android:contentDescription="Electricity"
+                    android:contentDescription="@string/mu_label_electricity_meter"
                     android:src="@drawable/ic_bolt"
                     app:tint="@color/roomkit_text_muted" />
 
@@ -116,7 +116,7 @@
                         style="@style/TextAppearance.RoomKit.Caption"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Electricity"
+                        android:text="@string/mu_label_electricity_meter"
                         android:textSize="@dimen/roomkit_text_11" />
 
                     <TextView
@@ -149,7 +149,7 @@
                 <ImageView
                     android:layout_width="@dimen/roomkit_size_16"
                     android:layout_height="@dimen/roomkit_size_16"
-                    android:contentDescription="Water"
+                    android:contentDescription="@string/mu_label_water_meter"
                     android:src="@drawable/ic_water"
                     app:tint="@color/roomkit_text_muted" />
 
@@ -163,7 +163,7 @@
                         style="@style/TextAppearance.RoomKit.Caption"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Water"
+                        android:text="@string/mu_label_water_meter"
                         android:textSize="@dimen/roomkit_text_11" />
 
                     <TextView

@@ -43,7 +43,7 @@
                 android:includeFontPadding="false"
                 android:paddingHorizontal="@dimen/roomkit_size_10"
                 android:paddingVertical="@dimen/roomkit_size_5"
-                android:text="Vacant"
+                android:text="@string/ar_vacant"
                 android:textColor="@color/roomkit_slate_500"
                 android:textSize="@dimen/roomkit_text_12"
                 android:textStyle="bold"
@@ -54,7 +54,7 @@
                 android:layout_width="@dimen/roomkit_card_radius_medium"
                 android:layout_height="@dimen/roomkit_card_radius_medium"
                 android:layout_marginStart="@dimen/roomkit_size_8"
-                android:contentDescription="Open details"
+                android:contentDescription="@string/roomkit_open_details"
                 android:src="@drawable/ic_chevron_right"
                 app:tint="@color/roomkit_text_muted" />
         </LinearLayout>
@@ -65,7 +65,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/roomkit_spacing_xs"
-            android:text="No active tenant"
+            android:text="@string/roomkit_no_active_tenant"
             android:textColor="@color/roomkit_text_muted" />
 
         <TextView
@@ -84,6 +84,6 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/roomkit_touch_target"
             android:layout_marginTop="@dimen/roomkit_size_16"
-            android:text="Assign Tenant" />
+            android:text="@string/roomkit_assign_tenant" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

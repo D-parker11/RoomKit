@@ -107,14 +107,14 @@
 
 
 
-                        <TextView style="@style/TextAppearance.RoomKit.Caption.Normal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/roomkit_size_5" android:text="kWh"/>
+                        <TextView style="@style/TextAppearance.RoomKit.Caption.Normal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/roomkit_size_5" android:text="@string/replacement_kwh"/>
 
 
                     </LinearLayout>
 
 
 
-                    <com.google.android.material.textfield.TextInputLayout style="@style/Widget.RoomKit.Input.WithSuffix" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/roomkit_size_12" android:hint="@string/mr_current" app:suffixText="kWh">
+                    <com.google.android.material.textfield.TextInputLayout style="@style/Widget.RoomKit.Input.WithSuffix" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/roomkit_size_12" android:hint="@string/mr_current" app:suffixText="@string/replacement_kwh">
 
 
 
@@ -179,14 +179,14 @@
 
 
 
-                            <TextView style="@style/TextAppearance.RoomKit.Caption.Normal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/roomkit_size_5" android:text="m³"/>
+                            <TextView style="@style/TextAppearance.RoomKit.Caption.Normal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/roomkit_size_5" android:text="@string/replacement_m3"/>
 
 
                         </LinearLayout>
 
 
 
-                        <com.google.android.material.textfield.TextInputLayout style="@style/Widget.RoomKit.Input.WithSuffix" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/roomkit_size_12" android:hint="@string/mr_current" app:suffixText="m³">
+                        <com.google.android.material.textfield.TextInputLayout style="@style/Widget.RoomKit.Input.WithSuffix" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/roomkit_size_12" android:hint="@string/mr_current" app:suffixText="@string/replacement_m3">
 
 
 

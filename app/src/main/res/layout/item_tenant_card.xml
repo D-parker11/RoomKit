@@ -62,7 +62,7 @@
             <ImageView
                 android:layout_width="@dimen/roomkit_size_15"
                 android:layout_height="@dimen/roomkit_size_15"
-                android:contentDescription="Phone"
+                android:contentDescription="@string/roomkit_phone"
                 android:src="@drawable/ic_phone"
                 app:tint="@color/roomkit_text_muted" />
 
@@ -88,7 +88,7 @@
             <ImageView
                 android:layout_width="@dimen/roomkit_size_15"
                 android:layout_height="@dimen/roomkit_size_15"
-                android:contentDescription="Room"
+                android:contentDescription="@string/roomkit_room"
                 android:src="@drawable/ic_home"
                 app:tint="@color/roomkit_primary" />
 
@@ -128,7 +128,7 @@
                     style="@style/TextAppearance.RoomKit.Caption"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Deposit"
+                    android:text="@string/roomkit_label_deposit"
                     android:textColor="@color/roomkit_text_muted"
                     android:textSize="@dimen/roomkit_text_12" />
 
@@ -154,7 +154,7 @@
                     style="@style/TextAppearance.RoomKit.Caption"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Moved in"
+                    android:text="@string/roomkit_moved_in"
                     android:textColor="@color/roomkit_text_muted"
                     android:textSize="@dimen/roomkit_text_12" />
 
@@ -184,7 +184,7 @@
                 android:layout_height="wrap_content"
                 android:layout_alignParentStart="true"
                 android:layout_centerVertical="true"
-                android:text="View Room >"
+                android:text="@string/roomkit_view_room_action"
                 android:textColor="@color/roomkit_primary"
                 android:textSize="@dimen/roomkit_text_13"
                 android:textStyle="bold" />

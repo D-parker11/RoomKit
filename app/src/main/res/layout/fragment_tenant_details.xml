@@ -21,7 +21,7 @@
             android:layout_height="@dimen/roomkit_size_36"
             android:layout_centerVertical="true"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Back"
+            android:contentDescription="@string/roomkit_back"
             android:src="@drawable/ic_arrow_back"
             app:tint="@color/roomkit_text_primary" />
 
@@ -31,7 +31,7 @@
             android:layout_centerVertical="true"
             android:layout_marginStart="@dimen/roomkit_size_8"
             android:layout_toEndOf="@id/btnBackTenantDetails"
-            android:text="Tenant Details"
+            android:text="@string/roomkit_tenant_details"
             android:textColor="@color/roomkit_text_primary"
             android:textSize="@dimen/roomkit_text_18"
             android:textStyle="bold" />
@@ -117,7 +117,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/roomkit_size_20"
-                android:text="Current Tenancy"
+                android:text="@string/roomkit_current_tenancy"
                 android:textColor="@color/roomkit_text_primary"
                 android:textSize="@dimen/roomkit_text_16"
                 android:textStyle="bold" />
@@ -173,7 +173,7 @@
                         android:backgroundTint="@color/roomkit_gray_100"
                         android:insetTop="@dimen/roomkit_size_0"
                         android:insetBottom="@dimen/roomkit_size_0"
-                        android:text="View Room"
+                        android:text="@string/roomkit_view_room"
                         android:textAllCaps="false"
                         android:textColor="@color/roomkit_text_primary"
                         app:cornerRadius="@dimen/roomkit_size_10" />
@@ -187,7 +187,7 @@
                         android:backgroundTint="@color/roomkit_red_100"
                         android:insetTop="@dimen/roomkit_size_0"
                         android:insetBottom="@dimen/roomkit_size_0"
-                        android:text="Move Out"
+                        android:text="@string/mu_move_out_title"
                         android:textAllCaps="false"
                         android:textColor="@color/roomkit_red_600"
                         app:cornerRadius="@dimen/roomkit_size_10" />
@@ -201,7 +201,7 @@
                 android:layout_marginTop="@dimen/roomkit_size_8"
                 android:background="@drawable/bg_card_stroke"
                 android:padding="@dimen/roomkit_size_16"
-                android:text="No active tenancy. Tenant is not assigned to any room."
+                android:text="@string/roomkit_tenant_no_active_tenancy_hint"
                 android:textColor="@color/roomkit_gray_500"
                 android:textSize="@dimen/roomkit_text_14"
                 android:visibility="gone" />
@@ -212,7 +212,7 @@
                 android:layout_height="@dimen/roomkit_size_44"
                 android:layout_marginTop="@dimen/roomkit_size_10"
                 android:backgroundTint="@color/roomkit_text_primary"
-                android:text="Assign Room"
+                android:text="@string/roomkit_assign_room"
                 android:textAllCaps="false"
                 android:textColor="@color/roomkit_white"
                 android:visibility="gone"
@@ -223,7 +223,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/roomkit_size_24"
-                android:text="Rental History"
+                android:text="@string/roomkit_rental_history"
                 android:textColor="@color/roomkit_text_primary"
                 android:textSize="@dimen/roomkit_text_16"
                 android:textStyle="bold" />

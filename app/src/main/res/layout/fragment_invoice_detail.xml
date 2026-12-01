@@ -36,7 +36,7 @@
                     android:layout_alignParentStart="true"
                     android:layout_centerVertical="true"
                     android:background="?attr/selectableItemBackgroundBorderless"
-                    android:contentDescription="Back"
+                    android:contentDescription="@string/roomkit_back"
                     android:padding="@dimen/roomkit_size_8"
                     android:src="@drawable/ic_arrow_back"
                     app:tint="@color/roomkit_primary" />
@@ -196,7 +196,7 @@
                                 style="@style/TextAppearance.RoomKit.Caption"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="TENANT"
+                                android:text="@string/roomkit_tenant_uppercase"
                                 android:textColor="@color/roomkit_text_muted"
                                 android:textSize="@dimen/roomkit_text_11" />
 
@@ -233,7 +233,7 @@
                                 style="@style/TextAppearance.RoomKit.Caption"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="PROPERTY"
+                                android:text="@string/rks2_property_section"
                                 android:textColor="@color/roomkit_text_muted"
                                 android:textSize="@dimen/roomkit_text_11" />
 
@@ -363,14 +363,14 @@
                             style="@style/TextAppearance.RoomKit.CardLabel"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="DESCRIPTION" />
+                            android:text="@string/roomkit_description_uppercase" />
 
                         <TextView
                             style="@style/TextAppearance.RoomKit.CardLabel"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_alignParentEnd="true"
-                            android:text="AMOUNT" />
+                            android:text="@string/roomkit_amount_uppercase" />
                     </RelativeLayout>
 
                     <!-- Rent Row -->
@@ -384,7 +384,7 @@
                             style="@style/TextAppearance.RoomKit.Body"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Monthly Rent"
+                            android:text="@string/roomkit_monthly_rent"
                             android:textColor="@color/roomkit_text_primary"
                             android:textSize="@dimen/roomkit_text_14" />
 
@@ -415,7 +415,7 @@
                                 style="@style/TextAppearance.RoomKit.Body"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Electricity"
+                                android:text="@string/mu_label_electricity_meter"
                                 android:textColor="@color/roomkit_text_primary"
                                 android:textSize="@dimen/roomkit_text_14" />
 
@@ -478,7 +478,7 @@
                             style="@style/TextAppearance.RoomKit.Body"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Rubbish / Waste"
+                            android:text="@string/roomkit_rubbish_waste"
                             android:textColor="@color/roomkit_text_primary"
                             android:textSize="@dimen/roomkit_text_14" />
 
@@ -536,7 +536,7 @@
                                 style="@style/TextAppearance.RoomKit.Caption"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Utility Subtotal"
+                                android:text="@string/roomkit_utility_subtotal"
                                 android:textColor="@color/roomkit_text_secondary" />
 
                             <TextView
@@ -593,7 +593,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_centerVertical="true"
-                            android:text="Invoice Total"
+                            android:text="@string/roomkit_invoice_total"
                             android:textColor="@color/roomkit_text_primary"
                             android:textSize="@dimen/roomkit_text_16"
                             android:textStyle="bold" />
@@ -651,7 +651,7 @@
                         style="@style/TextAppearance.RoomKit.SectionTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Payment Summary"
+                        android:text="@string/roomkit_payment_summary"
                         android:textSize="@dimen/roomkit_text_16" />
 
                     <RelativeLayout
@@ -663,7 +663,7 @@
                             style="@style/TextAppearance.RoomKit.Body"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Invoice Total"
+                            android:text="@string/roomkit_invoice_total"
                             android:textColor="@color/roomkit_text_secondary"
                             android:textSize="@dimen/roomkit_text_14" />
 
@@ -688,7 +688,7 @@
                             style="@style/TextAppearance.RoomKit.Body"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Total Paid"
+                            android:text="@string/roomkit_total_paid"
                             android:textColor="@color/roomkit_text_secondary"
                             android:textSize="@dimen/roomkit_text_14" />
 
@@ -911,7 +911,7 @@
                         style="@style/TextAppearance.RoomKit.SectionTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Payment History"
+                        android:text="@string/roomkit_payment_history"
                         android:textSize="@dimen/roomkit_text_16" />
 
                     <androidx.recyclerview.widget.RecyclerView
@@ -928,7 +928,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/roomkit_size_12"
-                        android:text="No payments recorded yet."
+                        android:text="@string/roomkit_no_payments_recorded_yet"
                         android:textColor="@color/roomkit_text_muted"
                         android:visibility="gone"
                         tools:visibility="visible" />

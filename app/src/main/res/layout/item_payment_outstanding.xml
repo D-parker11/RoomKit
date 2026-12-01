@@ -75,7 +75,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/roomkit_button_radius_compact"
             android:fontFamily="sans-serif"
-            android:text="Balance due"
+            android:text="@string/roomkit_balance_due"
             android:textColor="@color/roomkit_text_secondary"
             android:textSize="@dimen/roomkit_text_13" />
 
@@ -163,7 +163,7 @@
                 android:minHeight="@dimen/roomkit_touch_target"
                 android:paddingHorizontal="@dimen/roomkit_size_8"
                 android:stateListAnimator="@null"
-                android:text="View invoice"
+                android:text="@string/roomkit_view_invoice"
                 android:textAllCaps="false"
                 android:textColor="@color/roomkit_text_secondary"
                 android:textSize="@dimen/roomkit_text_13"
@@ -190,7 +190,7 @@
                 android:minHeight="@dimen/roomkit_touch_target"
                 android:paddingHorizontal="@dimen/roomkit_size_8"
                 android:stateListAnimator="@null"
-                android:text="Record payment"
+                android:text="@string/ia_record"
                 android:textAllCaps="false"
                 android:textColor="@color/roomkit_white"
                 android:textSize="@dimen/roomkit_text_13"

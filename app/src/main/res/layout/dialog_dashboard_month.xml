@@ -84,7 +84,7 @@
                 android:layout_height="@dimen/roomkit_touch_target"
                 android:minWidth="@dimen/roomkit_size_0"
                 android:padding="@dimen/roomkit_size_0"
-                android:text="‹"
+                android:text="@string/roomkit_chevron_left"
                 android:textColor="@color/roomkit_text_primary"
                 android:textSize="@dimen/roomkit_text_28"
                 app:cornerRadius="@dimen/roomkit_size_24" />
@@ -106,7 +106,7 @@
                 android:layout_height="@dimen/roomkit_touch_target"
                 android:minWidth="@dimen/roomkit_size_0"
                 android:padding="@dimen/roomkit_size_0"
-                android:text="›"
+                android:text="@string/roomkit_chevron_right"
                 android:textColor="@color/roomkit_text_primary"
                 android:textSize="@dimen/roomkit_text_28"
                 app:cornerRadius="@dimen/roomkit_size_24" />

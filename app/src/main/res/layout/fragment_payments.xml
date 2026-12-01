@@ -29,7 +29,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="sans-serif"
-                android:text="Payments"
+                android:text="@string/roomkit_payments"
                 android:textColor="@color/roomkit_text_primary"
                 android:textSize="@dimen/roomkit_text_30"
                 android:textStyle="bold" />
@@ -39,7 +39,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/roomkit_spacing_xs"
                 android:fontFamily="sans-serif"
-                android:text="Track collections and balances."
+                android:text="@string/roomkit_track_collections_and_balances"
                 android:textColor="@color/roomkit_text_secondary"
                 android:textSize="@dimen/roomkit_text_15" />
 
@@ -65,7 +65,7 @@
                         android:layout_width="@dimen/roomkit_touch_target"
                         android:layout_height="@dimen/roomkit_action_height"
                         android:background="?attr/selectableItemBackgroundBorderless"
-                        android:contentDescription="Previous month"
+                        android:contentDescription="@string/rpt_previous"
                         android:padding="@dimen/roomkit_size_13"
                         android:src="@drawable/ic_rb_left"
                         app:tint="@color/roomkit_text_primary" />
@@ -90,7 +90,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="sans-serif"
-                            android:text="November 2026"
+                            android:text="@string/rpt_month_placeholder"
                             android:textColor="@color/roomkit_text_primary"
                             android:textSize="@dimen/roomkit_text_16"
                             android:textStyle="bold" />
@@ -101,7 +101,7 @@
                         android:layout_width="@dimen/roomkit_touch_target"
                         android:layout_height="@dimen/roomkit_action_height"
                         android:background="?attr/selectableItemBackgroundBorderless"
-                        android:contentDescription="Next month"
+                        android:contentDescription="@string/rpt_next"
                         android:padding="@dimen/roomkit_size_13"
                         android:src="@drawable/ic_rb_right"
                         app:tint="@color/roomkit_text_primary" />
@@ -129,7 +129,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="sans-serif"
-                        android:text="Outstanding balance"
+                        android:text="@string/roomkit_outstanding_balance"
                         android:textColor="@color/roomkit_text_secondary"
                         android:textSize="@dimen/roomkit_text_15" />
 
@@ -140,7 +140,7 @@
                         android:layout_marginTop="@dimen/roomkit_size_6"
                         android:fontFamily="sans-serif"
                         android:maxLines="1"
-                        android:text="1,746,000 KHR"
+                        android:text="@string/roomkit_sample_outstanding_balance"
                         android:textColor="@color/roomkit_text_primary"
                         android:textSize="@dimen/roomkit_text_30"
                         android:textStyle="bold"
@@ -172,7 +172,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="sans-serif"
-                                android:text="Collected"
+                                android:text="@string/rd_collected"
                                 android:textColor="@color/roomkit_text_secondary"
                                 android:textSize="@dimen/roomkit_text_14" />
 
@@ -182,7 +182,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="@dimen/roomkit_spacing_xs"
                                 android:fontFamily="sans-serif"
-                                android:text="0 KHR"
+                                android:text="@string/roomkit_zero_khr"
                                 android:textColor="@color/roomkit_success"
                                 android:textSize="@dimen/roomkit_text_22"
                                 android:textStyle="bold" />
@@ -205,7 +205,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="sans-serif"
-                                android:text="Overdue"
+                                android:text="@string/invoice_detail_overdue"
                                 android:textColor="@color/roomkit_text_secondary"
                                 android:textSize="@dimen/roomkit_text_14" />
 
@@ -215,7 +215,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="@dimen/roomkit_spacing_xs"
                                 android:fontFamily="sans-serif"
-                                android:text="0 KHR"
+                                android:text="@string/roomkit_zero_khr"
                                 android:textColor="@color/roomkit_text_secondary"
                                 android:textSize="@dimen/roomkit_text_22"
                                 android:textStyle="bold" />
@@ -386,7 +386,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:fontFamily="sans-serif"
-                    android:text="Payment collection"
+                    android:text="@string/roomkit_payment_collection"
                     android:textColor="@color/roomkit_text_primary"
                     android:textSize="@dimen/roomkit_text_20"
                     android:textStyle="bold" />
@@ -423,7 +423,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:fontFamily="sans-serif"
-                    android:text="Payment history"
+                    android:text="@string/pv_history"
                     android:textColor="@color/roomkit_text_primary"
                     android:textSize="@dimen/roomkit_text_20"
                     android:textStyle="bold" />
@@ -461,7 +461,7 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="sans-serif"
                     android:gravity="center"
-                    android:text="No records in this view"
+                    android:text="@string/roomkit_no_records_in_this_view"
                     android:textColor="@color/roomkit_text_primary"
                     android:textSize="@dimen/roomkit_text_18"
                     android:textStyle="bold" />
@@ -473,7 +473,7 @@
                     android:layout_marginTop="@dimen/roomkit_size_8"
                     android:fontFamily="sans-serif"
                     android:gravity="center"
-                    android:text="Try another month or filter."
+                    android:text="@string/roomkit_try_another_month_or_filter"
                     android:textColor="@color/roomkit_text_secondary"
                     android:textSize="@dimen/roomkit_text_14" />
             </LinearLayout>

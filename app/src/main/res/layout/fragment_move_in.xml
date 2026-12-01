@@ -25,7 +25,7 @@
             android:layout_alignParentStart="true"
             android:layout_centerVertical="true"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Back"
+            android:contentDescription="@string/roomkit_back"
             android:padding="@dimen/roomkit_size_10"
             android:src="@drawable/ic_arrow_back"
             app:tint="@color/roomkit_primary" />
@@ -43,7 +43,7 @@
                 style="@style/TextAppearance.RoomKit.ScreenTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Move in tenant"
+                android:text="@string/roomkit_move_in_tenant"
                 android:textColor="@color/roomkit_text_primary"
                 android:textSize="@dimen/roomkit_text_24" />
 
@@ -52,7 +52,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/roomkit_stroke_width_focused"
-                android:text="Choose a room and review the rental terms"
+                android:text="@string/roomkit_move_in_subtitle"
                 android:textColor="@color/roomkit_text_secondary"
                 android:textSize="@dimen/roomkit_text_12" />
         </LinearLayout>
@@ -107,7 +107,7 @@
                 android:layout_marginStart="@dimen/roomkit_stroke_width_focused"
                 android:layout_marginBottom="@dimen/roomkit_size_8"
                 android:letterSpacing="0"
-                android:text="01  Tenant and room"
+                android:text="@string/roomkit_move_in_section_tenant_room"
                 android:textAllCaps="false"
                 android:textColor="@color/roomkit_text_primary"
                 android:textSize="@dimen/roomkit_text_14"
@@ -134,7 +134,7 @@
                         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="Tenant"
+                        android:hint="@string/roomkit_tenant_label"
                         app:boxBackgroundColor="@color/roomkit_white"
                         app:boxCornerRadiusBottomEnd="@dimen/roomkit_button_radius_compact"
                         app:boxCornerRadiusBottomStart="@dimen/roomkit_button_radius_compact"
@@ -143,7 +143,7 @@
                         app:boxStrokeColor="@color/roomkit_primary"
                         app:boxStrokeWidth="@dimen/roomkit_stroke_width"
                         app:boxStrokeWidthFocused="@dimen/roomkit_stroke_width_focused"
-                        app:endIconContentDescription="Choose an available tenant"
+                        app:endIconContentDescription="@string/roomkit_choose_an_available_tenant"
                         app:endIconDrawable="@drawable/mtrl_dropdown_arrow"
                         app:endIconMode="custom"
                         app:hintTextColor="@color/roomkit_text_secondary">
@@ -172,7 +172,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/roomkit_size_12"
-                        android:hint="Property"
+                        android:hint="@string/rp_title"
                         app:boxBackgroundColor="@color/roomkit_white"
                         app:boxCornerRadiusBottomEnd="@dimen/roomkit_button_radius_compact"
                         app:boxCornerRadiusBottomStart="@dimen/roomkit_button_radius_compact"
@@ -204,7 +204,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/roomkit_size_12"
-                        android:hint="Vacant room"
+                        android:hint="@string/roomkit_vacant_room"
                         app:boxBackgroundColor="@color/roomkit_white"
                         app:boxCornerRadiusBottomEnd="@dimen/roomkit_button_radius_compact"
                         app:boxCornerRadiusBottomStart="@dimen/roomkit_button_radius_compact"
@@ -236,7 +236,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/roomkit_size_12"
-                        android:hint="Move-In Date"
+                        android:hint="@string/roomkit_move_in_date"
                         app:boxBackgroundColor="@color/roomkit_white"
                         app:boxCornerRadiusBottomEnd="@dimen/roomkit_button_radius_compact"
                         app:boxCornerRadiusBottomStart="@dimen/roomkit_button_radius_compact"
@@ -247,7 +247,7 @@
                         app:boxStrokeWidthFocused="@dimen/roomkit_stroke_width_focused"
                         app:endIconDrawable="@drawable/ic_calender"
                         app:endIconMode="custom"
-                        app:helperText="The date this tenancy starts"
+                        app:helperText="@string/roomkit_move_in_date_hint"
                         app:hintTextColor="@color/roomkit_text_secondary">
 
                         <com.google.android.material.textfield.TextInputEditText
@@ -274,7 +274,7 @@
                 android:layout_marginTop="@dimen/roomkit_size_24"
                 android:layout_marginBottom="@dimen/roomkit_size_8"
                 android:letterSpacing="0"
-                android:text="02  Rent and deposit"
+                android:text="@string/roomkit_move_in_section_rent_deposit"
                 android:textAllCaps="false"
                 android:textColor="@color/roomkit_text_primary"
                 android:textSize="@dimen/roomkit_text_14"
@@ -301,7 +301,7 @@
                         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="Monthly Rent"
+                        android:hint="@string/roomkit_monthly_rent"
                         app:boxBackgroundColor="@color/roomkit_white"
                         app:boxCornerRadiusBottomEnd="@dimen/roomkit_button_radius_compact"
                         app:boxCornerRadiusBottomStart="@dimen/roomkit_button_radius_compact"
@@ -310,9 +310,9 @@
                         app:boxStrokeColor="@color/roomkit_primary"
                         app:boxStrokeWidth="@dimen/roomkit_stroke_width"
                         app:boxStrokeWidthFocused="@dimen/roomkit_stroke_width_focused"
-                        app:helperText="Whole Cambodian riel per month"
+                        app:helperText="@string/roomkit_monthly_rent_khr_hint"
                         app:hintTextColor="@color/roomkit_text_secondary"
-                        app:prefixText="៛ ">
+                        app:prefixText="@string/roomkit_currency_khr_prefix">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etMonthlyRent"
@@ -331,7 +331,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/roomkit_button_radius_compact"
-                        android:hint="Deposit"
+                        android:hint="@string/roomkit_label_deposit"
                         app:boxBackgroundColor="@color/roomkit_white"
                         app:boxCornerRadiusBottomEnd="@dimen/roomkit_button_radius_compact"
                         app:boxCornerRadiusBottomStart="@dimen/roomkit_button_radius_compact"
@@ -340,9 +340,9 @@
                         app:boxStrokeColor="@color/roomkit_primary"
                         app:boxStrokeWidth="@dimen/roomkit_stroke_width"
                         app:boxStrokeWidthFocused="@dimen/roomkit_stroke_width_focused"
-                        app:helperText="Enter 0 if no deposit is held"
+                        app:helperText="@string/roomkit_zero_deposit_hint"
                         app:hintTextColor="@color/roomkit_text_secondary"
-                        app:prefixText="៛ ">
+                        app:prefixText="@string/roomkit_currency_khr_prefix">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etDeposit"
@@ -366,7 +366,7 @@
                 android:layout_marginTop="@dimen/roomkit_size_24"
                 android:layout_marginBottom="@dimen/roomkit_size_8"
                 android:letterSpacing="0"
-                android:text="03  Billing schedule"
+                android:text="@string/roomkit_move_in_section_billing"
                 android:textAllCaps="false"
                 android:textColor="@color/roomkit_text_primary"
                 android:textSize="@dimen/roomkit_text_14"
@@ -396,7 +396,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="@dimen/roomkit_size_6"
                         android:layout_weight="1"
-                        android:hint="Billing Day"
+                        android:hint="@string/roomkit_billing_day"
                         app:boxBackgroundColor="@color/roomkit_white"
                         app:boxCornerRadiusBottomEnd="@dimen/roomkit_button_radius_compact"
                         app:boxCornerRadiusBottomStart="@dimen/roomkit_button_radius_compact"
@@ -405,7 +405,7 @@
                         app:boxStrokeColor="@color/roomkit_primary"
                         app:boxStrokeWidth="@dimen/roomkit_stroke_width"
                         app:boxStrokeWidthFocused="@dimen/roomkit_stroke_width_focused"
-                        app:helperText="Billing cycle starts on day 1–31"
+                        app:helperText="@string/roomkit_billing_day_hint"
                         app:hintTextColor="@color/roomkit_text_secondary">
 
                         <com.google.android.material.textfield.TextInputEditText
@@ -427,7 +427,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/roomkit_size_6"
                         android:layout_weight="1"
-                        android:hint="Due Day"
+                        android:hint="@string/roomkit_due_day"
                         app:boxBackgroundColor="@color/roomkit_white"
                         app:boxCornerRadiusBottomEnd="@dimen/roomkit_button_radius_compact"
                         app:boxCornerRadiusBottomStart="@dimen/roomkit_button_radius_compact"
@@ -436,7 +436,7 @@
                         app:boxStrokeColor="@color/roomkit_primary"
                         app:boxStrokeWidth="@dimen/roomkit_stroke_width"
                         app:boxStrokeWidthFocused="@dimen/roomkit_stroke_width_focused"
-                        app:helperText="Payment due: day 1–28"
+                        app:helperText="@string/roomkit_due_day_hint"
                         app:hintTextColor="@color/roomkit_text_secondary">
 
                         <com.google.android.material.textfield.TextInputEditText
@@ -462,7 +462,7 @@
                 android:layout_marginTop="@dimen/roomkit_size_24"
                 android:layout_marginBottom="@dimen/roomkit_size_8"
                 android:letterSpacing="0"
-                android:text="04  Utility rates"
+                android:text="@string/roomkit_move_in_section_utilities"
                 android:textAllCaps="false"
                 android:textColor="@color/roomkit_text_primary"
                 android:textSize="@dimen/roomkit_text_14"
@@ -488,7 +488,7 @@
                         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="Electricity Rate"
+                        android:hint="@string/roomkit_electricity_rate"
                         app:boxBackgroundColor="@color/roomkit_white"
                         app:boxCornerRadiusBottomEnd="@dimen/roomkit_button_radius_compact"
                         app:boxCornerRadiusBottomStart="@dimen/roomkit_button_radius_compact"
@@ -498,7 +498,7 @@
                         app:boxStrokeWidth="@dimen/roomkit_stroke_width"
                         app:boxStrokeWidthFocused="@dimen/roomkit_stroke_width_focused"
                         app:hintTextColor="@color/roomkit_text_secondary"
-                        app:suffixText="៛ / kWh">
+                        app:suffixText="@string/roomkit_rate_khr_per_kwh">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etElectricityRate"
@@ -516,7 +516,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/roomkit_card_radius_medium"
-                        android:text="Water Billing Method"
+                        android:text="@string/roomkit_water_billing_method"
                         android:textColor="@color/roomkit_text_primary"
                         android:textSize="@dimen/roomkit_text_14"
                         android:textStyle="bold" />
@@ -539,7 +539,7 @@
                             android:gravity="center_vertical"
                             android:paddingStart="@dimen/roomkit_size_10"
                             android:paddingEnd="@dimen/roomkit_size_8"
-                            android:text="Fixed monthly"
+                            android:text="@string/roomkit_fixed_monthly"
                             android:textColor="@color/roomkit_text_primary"
                             android:textSize="@dimen/roomkit_text_13"
                             app:buttonTint="@color/roomkit_primary" />
@@ -553,7 +553,7 @@
                             android:gravity="center_vertical"
                             android:paddingStart="@dimen/roomkit_size_10"
                             android:paddingEnd="@dimen/roomkit_size_8"
-                            android:text="Metered (m³)"
+                            android:text="@string/roomkit_metered_m3"
                             android:textColor="@color/roomkit_text_primary"
                             android:textSize="@dimen/roomkit_text_13"
                             app:buttonTint="@color/roomkit_primary" />
@@ -565,7 +565,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/roomkit_size_12"
-                        android:hint="Water Fee"
+                        android:hint="@string/roomkit_water_fee"
                         app:boxBackgroundColor="@color/roomkit_white"
                         app:boxCornerRadiusBottomEnd="@dimen/roomkit_button_radius_compact"
                         app:boxCornerRadiusBottomStart="@dimen/roomkit_button_radius_compact"
@@ -575,7 +575,7 @@
                         app:boxStrokeWidth="@dimen/roomkit_stroke_width"
                         app:boxStrokeWidthFocused="@dimen/roomkit_stroke_width_focused"
                         app:hintTextColor="@color/roomkit_text_secondary"
-                        app:suffixText="៛ / month">
+                        app:suffixText="@string/ar_rent_suffix">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etWaterFee"
@@ -594,7 +594,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/roomkit_size_12"
-                        android:hint="Water Rate"
+                        android:hint="@string/roomkit_water_rate"
                         android:visibility="gone"
                         app:boxBackgroundColor="@color/roomkit_white"
                         app:boxCornerRadiusBottomEnd="@dimen/roomkit_button_radius_compact"
@@ -605,7 +605,7 @@
                         app:boxStrokeWidth="@dimen/roomkit_stroke_width"
                         app:boxStrokeWidthFocused="@dimen/roomkit_stroke_width_focused"
                         app:hintTextColor="@color/roomkit_text_secondary"
-                        app:suffixText="៛ / m³">
+                        app:suffixText="@string/roomkit_rate_khr_per_m3">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etWaterRate"
@@ -624,7 +624,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/roomkit_size_12"
-                        android:hint="Rubbish / Waste Fee"
+                        android:hint="@string/roomkit_rubbish_waste_fee"
                         app:boxBackgroundColor="@color/roomkit_white"
                         app:boxCornerRadiusBottomEnd="@dimen/roomkit_button_radius_compact"
                         app:boxCornerRadiusBottomStart="@dimen/roomkit_button_radius_compact"
@@ -634,7 +634,7 @@
                         app:boxStrokeWidth="@dimen/roomkit_stroke_width"
                         app:boxStrokeWidthFocused="@dimen/roomkit_stroke_width_focused"
                         app:hintTextColor="@color/roomkit_text_secondary"
-                        app:suffixText="៛ / month">
+                        app:suffixText="@string/ar_rent_suffix">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etRubbishFee"
@@ -658,7 +658,7 @@
                 android:layout_marginTop="@dimen/roomkit_size_24"
                 android:layout_marginBottom="@dimen/roomkit_size_8"
                 android:letterSpacing="0"
-                android:text="05  Opening meter readings"
+                android:text="@string/roomkit_move_in_section_readings"
                 android:textAllCaps="false"
                 android:textColor="@color/roomkit_text_primary"
                 android:textSize="@dimen/roomkit_text_14"
@@ -684,7 +684,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="@dimen/roomkit_size_12"
-                        android:text="These are the starting readings for this tenancy."
+                        android:text="@string/roomkit_opening_readings_hint"
                         android:textColor="@color/roomkit_text_muted"
                         android:textSize="@dimen/roomkit_text_12" />
 
@@ -693,7 +693,7 @@
                         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="Initial Electricity Reading"
+                        android:hint="@string/roomkit_initial_electricity_reading"
                         app:boxBackgroundColor="@color/roomkit_white"
                         app:boxCornerRadiusBottomEnd="@dimen/roomkit_button_radius_compact"
                         app:boxCornerRadiusBottomStart="@dimen/roomkit_button_radius_compact"
@@ -702,9 +702,9 @@
                         app:boxStrokeColor="@color/roomkit_primary"
                         app:boxStrokeWidth="@dimen/roomkit_stroke_width"
                         app:boxStrokeWidthFocused="@dimen/roomkit_stroke_width_focused"
-                        app:helperText="Use the meter value at move-in"
+                        app:helperText="@string/roomkit_opening_meter_value_hint"
                         app:hintTextColor="@color/roomkit_text_secondary"
-                        app:suffixText="kWh">
+                        app:suffixText="@string/replacement_kwh">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etInitialElectricity"
@@ -723,7 +723,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/roomkit_size_12"
-                        android:hint="Initial Water Reading"
+                        android:hint="@string/roomkit_initial_water_reading"
                         android:visibility="gone"
                         app:boxBackgroundColor="@color/roomkit_white"
                         app:boxCornerRadiusBottomEnd="@dimen/roomkit_button_radius_compact"
@@ -734,7 +734,7 @@
                         app:boxStrokeWidth="@dimen/roomkit_stroke_width"
                         app:boxStrokeWidthFocused="@dimen/roomkit_stroke_width_focused"
                         app:hintTextColor="@color/roomkit_text_secondary"
-                        app:suffixText="m³">
+                        app:suffixText="@string/replacement_m3">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etInitialWater"
@@ -775,7 +775,7 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/roomkit_size_58"
             android:letterSpacing="0"
-            android:text="Review move-in"
+            android:text="@string/move_in_review_title"
             android:textAllCaps="false"
             android:textSize="@dimen/roomkit_text_16"
             android:textStyle="bold"

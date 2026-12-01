@@ -36,7 +36,7 @@
                     android:layout_alignParentStart="true"
                     android:layout_centerVertical="true"
                     android:background="?attr/selectableItemBackgroundBorderless"
-                    android:contentDescription="Back"
+                    android:contentDescription="@string/roomkit_back"
                     android:padding="@dimen/roomkit_size_8"
                     android:src="@drawable/ic_arrow_back"
                     app:tint="@color/roomkit_primary" />
@@ -81,7 +81,7 @@
                     android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true"
                     android:background="@drawable/bg_btn_icon_neutral"
-                    android:contentDescription="Edit Room"
+                    android:contentDescription="@string/roomkit_edit_room_title"
                     android:padding="@dimen/roomkit_size_10"
                     android:src="@drawable/ic_edit"
                     app:tint="@color/roomkit_primary" />
@@ -171,7 +171,7 @@
                             <ImageView
                                 android:layout_width="@dimen/roomkit_size_16"
                                 android:layout_height="@dimen/roomkit_size_16"
-                                android:contentDescription="Phone"
+                                android:contentDescription="@string/roomkit_phone"
                                 android:src="@drawable/ic_phone"
                                 app:tint="@color/roomkit_text_muted" />
 
@@ -197,7 +197,7 @@
                             <ImageView
                                 android:layout_width="@dimen/roomkit_size_16"
                                 android:layout_height="@dimen/roomkit_size_16"
-                                android:contentDescription="Moved in"
+                                android:contentDescription="@string/roomkit_moved_in"
                                 android:src="@drawable/ic_calender"
                                 app:tint="@color/roomkit_text_muted" />
 
@@ -223,7 +223,7 @@
                             style="@style/TextAppearance.RoomKit.Caption"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Deposit"
+                            android:text="@string/roomkit_label_deposit"
                             android:textColor="@color/roomkit_text_muted"
                             android:textSize="@dimen/roomkit_text_12" />
 
@@ -253,7 +253,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/roomkit_size_16"
-                            android:text="No active tenant"
+                            android:text="@string/roomkit_no_active_tenant"
                             android:textColor="@color/roomkit_text_secondary"
                             android:textSize="@dimen/roomkit_text_15" />
 
@@ -262,7 +262,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/roomkit_spacing_xs"
-                            android:text="This room is vacant and ready for tenant assignment."
+                            android:text="@string/roomkit_vacant_room_assignment_hint"
                             android:textColor="@color/roomkit_text_muted" />
 
                         <com.google.android.material.button.MaterialButton
@@ -271,7 +271,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="@dimen/roomkit_touch_target"
                             android:layout_marginTop="@dimen/roomkit_size_16"
-                            android:text="Assign Tenant"
+                            android:text="@string/roomkit_assign_tenant"
                             app:cornerRadius="@dimen/roomkit_size_16" />
                     </LinearLayout>
 
@@ -315,7 +315,7 @@
                         <ImageView
                             android:layout_width="@dimen/roomkit_card_radius_medium"
                             android:layout_height="@dimen/roomkit_card_radius_medium"
-                            android:contentDescription="Electricity"
+                            android:contentDescription="@string/mu_label_electricity_meter"
                             android:src="@drawable/ic_bolt"
                             app:tint="@color/roomkit_primary" />
 
@@ -324,7 +324,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="@dimen/roomkit_size_8"
-                            android:text="Electricity"
+                            android:text="@string/mu_label_electricity_meter"
                             android:textColor="@color/roomkit_text_primary"
                             android:textSize="@dimen/roomkit_text_16"
                             android:textStyle="bold" />
@@ -349,7 +349,7 @@
                                 style="@style/TextAppearance.RoomKit.Caption"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Previous"
+                                android:text="@string/roomkit_previous"
                                 android:textColor="@color/roomkit_text_muted"
                                 android:textSize="@dimen/roomkit_text_12" />
 
@@ -375,7 +375,7 @@
                                 style="@style/TextAppearance.RoomKit.Caption"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Current"
+                                android:text="@string/roomkit_current"
                                 android:textColor="@color/roomkit_text_muted"
                                 android:textSize="@dimen/roomkit_text_12" />
 
@@ -401,7 +401,7 @@
                                 style="@style/TextAppearance.RoomKit.Caption"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Usage"
+                                android:text="@string/roomkit_usage"
                                 android:textColor="@color/roomkit_text_muted"
                                 android:textSize="@dimen/roomkit_text_12" />
 
@@ -434,7 +434,7 @@
                         <ImageView
                             android:layout_width="@dimen/roomkit_card_radius_medium"
                             android:layout_height="@dimen/roomkit_card_radius_medium"
-                            android:contentDescription="Water"
+                            android:contentDescription="@string/mu_label_water_meter"
                             android:src="@drawable/ic_water"
                             app:tint="@color/roomkit_primary" />
 
@@ -444,7 +444,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="@dimen/roomkit_size_8"
-                            android:text="Water"
+                            android:text="@string/mu_label_water_meter"
                             android:textColor="@color/roomkit_text_primary"
                             android:textSize="@dimen/roomkit_text_16"
                             android:textStyle="bold" />
@@ -470,7 +470,7 @@
                                 style="@style/TextAppearance.RoomKit.Body"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Fixed monthly fee"
+                                android:text="@string/replacement_water_fixed"
                                 android:textColor="@color/roomkit_text_primary"
                                 android:textSize="@dimen/roomkit_text_14" />
 
@@ -479,7 +479,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="@dimen/roomkit_stroke_width_focused"
-                                android:text="No meter reading required"
+                                android:text="@string/roomkit_no_meter_reading_required"
                                 android:textColor="@color/roomkit_text_muted"
                                 android:textSize="@dimen/roomkit_text_12" />
                         </LinearLayout>
@@ -517,7 +517,7 @@
                                 style="@style/TextAppearance.RoomKit.Caption"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Previous"
+                                android:text="@string/roomkit_previous"
                                 android:textColor="@color/roomkit_text_muted"
                                 android:textSize="@dimen/roomkit_text_12" />
 
@@ -543,7 +543,7 @@
                                 style="@style/TextAppearance.RoomKit.Caption"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Current"
+                                android:text="@string/roomkit_current"
                                 android:textColor="@color/roomkit_text_muted"
                                 android:textSize="@dimen/roomkit_text_12" />
 
@@ -569,7 +569,7 @@
                                 style="@style/TextAppearance.RoomKit.Caption"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Usage"
+                                android:text="@string/roomkit_usage"
                                 android:textColor="@color/roomkit_text_muted"
                                 android:textSize="@dimen/roomkit_text_12" />
 
@@ -669,7 +669,7 @@
                                 style="@style/TextAppearance.RoomKit.Body"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Rent"
+                                android:text="@string/rpt_rent"
                                 android:textColor="@color/roomkit_text_primary"
                                 android:textSize="@dimen/roomkit_text_14" />
 
@@ -700,7 +700,7 @@
                                     style="@style/TextAppearance.RoomKit.Body"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Electricity"
+                                    android:text="@string/mu_label_electricity_meter"
                                     android:textColor="@color/roomkit_text_primary"
                                     android:textSize="@dimen/roomkit_text_14" />
 
@@ -762,7 +762,7 @@
                                 style="@style/TextAppearance.RoomKit.Body"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Rubbish"
+                                android:text="@string/roomkit_rubbish"
                                 android:textColor="@color/roomkit_text_primary"
                                 android:textSize="@dimen/roomkit_text_14" />
 
@@ -787,7 +787,7 @@
                                 style="@style/TextAppearance.RoomKit.Body"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Utility Subtotal"
+                                android:text="@string/roomkit_utility_subtotal"
                                 android:textColor="@color/roomkit_text_secondary"
                                 android:textSize="@dimen/roomkit_text_13" />
 
@@ -825,7 +825,7 @@
                                     style="@style/TextAppearance.RoomKit.Body"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Invoice Total"
+                                    android:text="@string/roomkit_invoice_total"
                                     android:textColor="@color/roomkit_text_primary"
                                     android:textSize="@dimen/roomkit_text_16"
                                     android:textStyle="bold" />
@@ -880,7 +880,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/roomkit_spacing_xs"
-                            android:text="Record meter readings to calculate and generate this cycle's bill."
+                            android:text="@string/roomkit_record_readings_before_billing_hint"
                             android:textColor="@color/roomkit_text_secondary"
                             android:textSize="@dimen/roomkit_text_13" />
                     </LinearLayout>
@@ -901,7 +901,7 @@
                     style="@style/Widget.RoomKit.PrimaryButton"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/roomkit_button_height"
-                    android:text="View Invoice"
+                    android:text="@string/rk_room_detail_view_invoice"
                     android:textSize="@dimen/roomkit_text_15"
                     app:cornerRadius="@dimen/roomkit_size_16" />
 
@@ -912,7 +912,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/roomkit_touch_target"
                     android:layout_marginTop="@dimen/roomkit_size_12"
-                    android:text="Record Meter"
+                    android:text="@string/rk_room_detail_record_meter"
                     android:textColor="@color/roomkit_primary"
                     android:textSize="@dimen/roomkit_text_14"
                     app:cornerRadius="@dimen/roomkit_size_16"
@@ -926,7 +926,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/roomkit_touch_target"
                     android:layout_marginTop="@dimen/roomkit_size_12"
-                    android:text="Manage Tenancy"
+                    android:text="@string/rk_room_detail_manage"
                     android:textColor="@color/roomkit_text_secondary"
                     android:textSize="@dimen/roomkit_text_14"
                     app:cornerRadius="@dimen/roomkit_size_16"

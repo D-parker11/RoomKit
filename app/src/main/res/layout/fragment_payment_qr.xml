@@ -23,7 +23,7 @@
             android:layout_width="@dimen/roomkit_touch_target"
             android:layout_height="@dimen/roomkit_touch_target"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Back"
+            android:contentDescription="@string/roomkit_back"
             android:padding="@dimen/roomkit_size_12"
             android:src="@drawable/ic_arrow_back"
             app:tint="@color/roomkit_text_primary" />
@@ -36,7 +36,7 @@
             android:accessibilityHeading="true"
             android:fontFamily="sans-serif"
             android:includeFontPadding="false"
-            android:text="Payment QR"
+            android:text="@string/roomkit_payment_qr"
             android:textColor="@color/roomkit_text_primary"
             android:textSize="@dimen/roomkit_text_26"
             android:textStyle="bold" />
@@ -81,7 +81,7 @@
                         android:fontFamily="sans-serif"
                         android:includeFontPadding="false"
                         android:letterSpacing="0.08"
-                        android:text="INVOICE SUMMARY"
+                        android:text="@string/roomkit_invoice_summary"
                         android:textColor="@color/roomkit_text_secondary"
                         android:textSize="@dimen/roomkit_text_11"
                         android:textStyle="bold" />
@@ -153,7 +153,7 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="sans-serif"
                         android:includeFontPadding="false"
-                        android:text="Amount due"
+                        android:text="@string/roomkit_amount_due"
                         android:textColor="@color/roomkit_text_secondary"
                         android:textSize="@dimen/roomkit_text_13" />
 
@@ -180,7 +180,7 @@
                         android:layout_marginTop="@dimen/roomkit_size_6"
                         android:fontFamily="sans-serif"
                         android:includeFontPadding="false"
-                        android:text="For this invoice only"
+                        android:text="@string/roomkit_for_this_invoice_only"
                         android:textColor="@color/roomkit_text_secondary"
                         android:textSize="@dimen/roomkit_text_12" />
                 </LinearLayout>
@@ -223,7 +223,7 @@
                         android:fontFamily="sans-serif"
                         android:gravity="start"
                         android:includeFontPadding="false"
-                        android:text="Scan to pay"
+                        android:text="@string/roomkit_scan_to_pay"
                         android:textColor="@color/roomkit_text_primary"
                         android:textSize="@dimen/roomkit_text_18"
                         android:textStyle="bold" />
@@ -235,7 +235,7 @@
                         android:layout_marginTop="@dimen/roomkit_card_radius_medium"
                         android:layout_marginBottom="@dimen/roomkit_size_16"
                         android:background="@color/roomkit_white"
-                        android:contentDescription="Receiving KHQR"
+                        android:contentDescription="@string/roomkit_receiving_khqr"
                         android:padding="@dimen/roomkit_size_8"
                         android:scaleType="fitCenter"
                         android:visibility="gone"
@@ -264,7 +264,7 @@
                         android:fontFamily="sans-serif"
                         android:gravity="center"
                         android:lineSpacingExtra="@dimen/roomkit_spacing_xs"
-                        android:text="First, import your receiving KHQR image in:\n\nMore → Settings → Payment setup\n\nOnce saved, your QR will appear here automatically."
+                        android:text="@string/roomkit_receiving_qr_setup_hint"
                         android:textColor="@color/roomkit_text_secondary"
                         android:textSize="@dimen/roomkit_text_13"
                         android:visibility="visible" />
@@ -281,7 +281,7 @@
                         android:letterSpacing="0"
                         android:minHeight="@dimen/roomkit_button_height"
                         android:stateListAnimator="@null"
-                        android:text="Set up payment QR"
+                        android:text="@string/roomkit_set_up_payment_qr"
                         android:textAllCaps="false"
                         android:textColor="@color/roomkit_white"
                         android:textSize="@dimen/roomkit_text_15"
@@ -313,7 +313,7 @@
                     android:letterSpacing="0"
                     android:minHeight="@dimen/roomkit_button_height"
                     android:stateListAnimator="@null"
-                    android:text="Share payment QR"
+                    android:text="@string/roomkit_share_payment_qr"
                     android:textAllCaps="false"
                     android:textColor="@color/roomkit_white"
                     android:textSize="@dimen/roomkit_text_15"
@@ -339,7 +339,7 @@
                     android:letterSpacing="0"
                     android:minHeight="@dimen/roomkit_button_height"
                     android:stateListAnimator="@null"
-                    android:text="Save image"
+                    android:text="@string/roomkit_save_image"
                     android:textAllCaps="false"
                     android:textColor="@color/roomkit_text_primary"
                     android:textSize="@dimen/roomkit_text_15"
@@ -365,7 +365,7 @@
                 android:gravity="center"
                 android:lineSpacingExtra="@dimen/roomkit_size_3"
                 android:paddingHorizontal="@dimen/roomkit_size_8"
-                android:text="After payment, check your banking app and record the payment in RoomKit."
+                android:text="@string/roomkit_record_payment_after_bank_confirmation"
                 android:textColor="@color/roomkit_text_secondary"
                 android:textSize="@dimen/roomkit_text_12" />
         </LinearLayout>

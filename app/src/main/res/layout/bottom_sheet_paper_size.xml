@@ -30,7 +30,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:fontFamily="sans-serif-medium"
-            android:text="Choose paper size"
+            android:text="@string/roomkit_choose_paper_size"
             android:textColor="@color/roomkit_text_primary"
             android:textSize="@dimen/roomkit_text_21"
             android:textStyle="bold" />
@@ -44,7 +44,7 @@
             android:focusable="true"
             android:paddingHorizontal="@dimen/roomkit_size_8"
             android:paddingVertical="@dimen/roomkit_size_6"
-            android:text="Cancel"
+            android:text="@string/add_tenant_cancel"
             android:textColor="@color/roomkit_text_secondary"
             android:textSize="@dimen/roomkit_text_14" />
     </LinearLayout>
@@ -83,7 +83,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="A4 · 210 × 297 mm"
+                android:text="@string/roomkit_paper_a4_dimensions"
                 android:textColor="@color/roomkit_text_primary"
                 android:textSize="@dimen/roomkit_text_15"
                 android:textStyle="bold" />
@@ -92,7 +92,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/roomkit_stroke_width_focused"
-                android:text="Standard full-page document"
+                android:text="@string/roomkit_standard_full_page_document"
                 android:textColor="@color/roomkit_text_secondary"
                 android:textSize="@dimen/roomkit_text_13" />
         </LinearLayout>
@@ -101,7 +101,7 @@
             android:id="@+id/ivCheckA4"
             android:layout_width="@dimen/roomkit_size_20"
             android:layout_height="@dimen/roomkit_size_20"
-            android:contentDescription="Selected"
+            android:contentDescription="@string/roomkit_selected"
             android:src="@drawable/ic_rk_check"
             app:tint="@color/roomkit_primary" />
     </LinearLayout>
@@ -134,7 +134,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="A5 · 148 × 210 mm"
+                android:text="@string/roomkit_paper_a5_dimensions"
                 android:textColor="@color/roomkit_text_primary"
                 android:textSize="@dimen/roomkit_text_15"
                 android:textStyle="bold" />
@@ -143,7 +143,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/roomkit_stroke_width_focused"
-                android:text="Compact half-page format"
+                android:text="@string/roomkit_compact_half_page_format"
                 android:textColor="@color/roomkit_text_secondary"
                 android:textSize="@dimen/roomkit_text_13" />
         </LinearLayout>
@@ -152,7 +152,7 @@
             android:id="@+id/ivCheckA5"
             android:layout_width="@dimen/roomkit_size_20"
             android:layout_height="@dimen/roomkit_size_20"
-            android:contentDescription="Selected"
+            android:contentDescription="@string/roomkit_selected"
             android:src="@drawable/ic_rk_check"
             android:visibility="invisible"
             app:tint="@color/roomkit_primary" />
@@ -165,6 +165,6 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/roomkit_size_16"
-        android:text="Create PDF" />
+        android:text="@string/roomkit_create_pdf" />
 
 </LinearLayout>

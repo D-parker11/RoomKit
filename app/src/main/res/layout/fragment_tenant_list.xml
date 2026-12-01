@@ -34,7 +34,7 @@
                     android:layout_width="@dimen/roomkit_size_40"
                     android:layout_height="@dimen/roomkit_size_40"
                     android:background="?attr/selectableItemBackgroundBorderless"
-                    android:contentDescription="Back"
+                    android:contentDescription="@string/roomkit_back"
                     android:padding="@dimen/roomkit_size_8"
                     android:src="@drawable/ic_arrow_back"
                     app:tint="@color/roomkit_primary" />
@@ -44,7 +44,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/roomkit_size_8"
-                    android:text="Tenants"
+                    android:text="@string/rm_tenants"
                     android:textColor="@color/roomkit_text_primary"
                     android:textSize="@dimen/roomkit_text_28" />
             </LinearLayout>
@@ -55,7 +55,7 @@
                 android:layout_height="@dimen/roomkit_touch_target"
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
-                android:contentDescription="Add Tenant"
+                android:contentDescription="@string/roomkit_add_tenant"
                 android:insetLeft="@dimen/roomkit_size_0"
                 android:insetTop="@dimen/roomkit_size_0"
                 android:insetRight="@dimen/roomkit_size_0"
@@ -189,7 +189,7 @@
                     android:layout_height="@dimen/roomkit_size_46"
                     android:layout_marginTop="@dimen/roomkit_size_16"
                     android:paddingHorizontal="@dimen/roomkit_size_24"
-                    android:text="Add Tenant"
+                    android:text="@string/roomkit_add_tenant"
                     android:visibility="gone"
                     tools:visibility="visible" />
             </LinearLayout>

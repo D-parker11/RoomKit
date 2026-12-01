@@ -27,7 +27,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Record payment"
+            android:text="@string/ia_record"
             android:textSize="@dimen/roomkit_text_24"
             android:fontFamily="sans-serif-medium"
             android:textColor="?attr/colorOnSurface"
@@ -59,7 +59,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Total to pay"
+                    android:text="@string/roomkit_total_to_pay"
                     android:textSize="@dimen/roomkit_text_13"
                     android:textColor="@color/roomkit_slate_medium" />
 
@@ -76,7 +76,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/roomkit_spacing_xs"
-                    android:text="Includes earlier unpaid invoices. Later months are excluded."
+                    android:text="@string/roomkit_collectible_balance_hint"
                     android:textSize="@dimen/roomkit_text_12"
                     android:textColor="@color/roomkit_slate_medium" />
 
@@ -107,7 +107,7 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="This invoice total"
+                            android:text="@string/roomkit_this_invoice_total"
                             android:textSize="@dimen/roomkit_text_12"
                             android:textColor="@color/roomkit_slate_medium" />
 
@@ -130,7 +130,7 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Paid on this invoice"
+                            android:text="@string/roomkit_paid_on_this_invoice"
                             android:textSize="@dimen/roomkit_text_12"
                             android:textColor="@color/roomkit_slate_medium" />
 
@@ -153,8 +153,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/roomkit_size_24"
-            android:hint="Amount received"
-            app:suffixText="KHR"
+            android:hint="@string/roomkit_amount_received"
+            app:suffixText="@string/replacement_khr"
             app:boxCornerRadiusTopStart="@dimen/roomkit_size_16"
             app:boxCornerRadiusTopEnd="@dimen/roomkit_size_16"
             app:boxCornerRadiusBottomStart="@dimen/roomkit_size_16"
@@ -179,7 +179,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="end"
             android:minHeight="@dimen/roomkit_touch_target"
-            android:text="Use full balance"
+            android:text="@string/roomkit_use_full_balance"
             android:textAllCaps="false"
             android:letterSpacing="0" />
 
@@ -197,7 +197,7 @@
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Payment method"
+            android:hint="@string/roomkit_payment_method"
             app:boxCornerRadiusTopStart="@dimen/roomkit_size_16"
             app:boxCornerRadiusTopEnd="@dimen/roomkit_size_16"
             app:boxCornerRadiusBottomStart="@dimen/roomkit_size_16"
@@ -218,7 +218,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/roomkit_size_8"
             android:paddingHorizontal="@dimen/roomkit_spacing_xs"
-            android:text="Confirm receipt in your banking app before saving."
+            android:text="@string/roomkit_confirm_bank_receipt_hint"
             android:textSize="@dimen/roomkit_text_12"
             android:lineSpacingExtra="@dimen/roomkit_size_3"
             android:textColor="?android:attr/textColorSecondary"
@@ -230,13 +230,13 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/roomkit_size_16"
-            android:hint="Payment date"
+            android:hint="@string/roomkit_payment_date"
             app:boxCornerRadiusTopStart="@dimen/roomkit_size_16"
             app:boxCornerRadiusTopEnd="@dimen/roomkit_size_16"
             app:boxCornerRadiusBottomStart="@dimen/roomkit_size_16"
             app:boxCornerRadiusBottomEnd="@dimen/roomkit_size_16"
             app:endIconDrawable="@drawable/ic_calender"
-            app:endIconContentDescription="Choose payment date"
+            app:endIconContentDescription="@string/roomkit_choose_payment_date"
             app:endIconMode="custom">
 
             <com.google.android.material.textfield.TextInputEditText
@@ -259,7 +259,7 @@
             android:minHeight="@dimen/roomkit_touch_target"
             android:layout_marginTop="@dimen/roomkit_size_12"
             android:gravity="start|center_vertical"
-            android:text="Add reference or note"
+            android:text="@string/roomkit_add_reference_or_note"
             android:textAllCaps="false"
             android:letterSpacing="0" />
 
@@ -276,7 +276,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/roomkit_size_8"
-                android:hint="Payment reference (optional)"
+                android:hint="@string/if_payment_reference_hint"
                 app:boxCornerRadiusTopStart="@dimen/roomkit_size_16"
                 app:boxCornerRadiusTopEnd="@dimen/roomkit_size_16"
                 app:boxCornerRadiusBottomStart="@dimen/roomkit_size_16"
@@ -298,7 +298,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/roomkit_size_16"
-                android:hint="Note (optional)"
+                android:hint="@string/roomkit_note_optional"
                 app:boxCornerRadiusTopStart="@dimen/roomkit_size_16"
                 app:boxCornerRadiusTopEnd="@dimen/roomkit_size_16"
                 app:boxCornerRadiusBottomStart="@dimen/roomkit_size_16"
@@ -321,7 +321,7 @@
             android:layout_height="wrap_content"
             android:minHeight="@dimen/roomkit_control_height"
             android:layout_marginTop="@dimen/roomkit_size_20"
-            android:text="Save payment"
+            android:text="@string/roomkit_save_payment"
             android:textAllCaps="false"
             android:letterSpacing="0"
             android:textSize="@dimen/roomkit_text_16"

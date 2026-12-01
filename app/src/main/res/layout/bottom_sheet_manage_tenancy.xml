@@ -109,7 +109,7 @@
                 android:layout_marginStart="@dimen/roomkit_size_12"
                 android:gravity="center"
                 android:importantForAccessibility="no"
-                android:text="›"
+                android:text="@string/roomkit_chevron_right"
                 android:textColor="@color/roomkit_text_muted"
                 android:textSize="@dimen/roomkit_text_28" />
         </LinearLayout>
@@ -162,7 +162,7 @@
                 android:layout_marginStart="@dimen/roomkit_size_12"
                 android:gravity="center"
                 android:importantForAccessibility="no"
-                android:text="›"
+                android:text="@string/roomkit_chevron_right"
                 android:textColor="@color/roomkit_text_muted"
                 android:textSize="@dimen/roomkit_text_28" />
         </LinearLayout>
