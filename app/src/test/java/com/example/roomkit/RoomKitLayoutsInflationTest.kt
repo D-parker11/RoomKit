@@ -2,6 +2,8 @@ package com.example.roomkit
 
 import android.app.Activity
 import android.widget.FrameLayout
+import android.widget.TextView
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -13,6 +15,37 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [30])
 class RoomKitLayoutsInflationTest {
+    @Test
+    fun dashboardNativeTextRetainsAutosizingAndStatusIcons() {
+        val controller = Robolectric.buildActivity(Activity::class.java)
+        controller.get().setTheme(R.style.Theme_RoomKit)
+        val activity = controller.setup().get()
+        try {
+            val root = activity.layoutInflater.inflate(
+                R.layout.fragment_dashboard, FrameLayout(activity), false
+            )
+            val amounts = listOf(
+                Triple(R.id.tvOutstandingAmount, R.dimen.roomkit_text_18, R.dimen.roomkit_text_30),
+                Triple(R.id.tvBilledAmount, R.dimen.roomkit_text_11, R.dimen.roomkit_text_18),
+                Triple(R.id.tvCollectedAmount, R.dimen.roomkit_text_11, R.dimen.roomkit_text_18)
+            )
+            amounts.forEach { (id, minimum, maximum) ->
+                val text = root.findViewById<TextView>(id)
+                assertEquals(TextView::class.java, text.javaClass)
+                assertEquals(TextView.AUTO_SIZE_TEXT_TYPE_UNIFORM, text.autoSizeTextType)
+                assertEquals(activity.resources.getDimensionPixelSize(minimum), text.autoSizeMinTextSize)
+                assertEquals(activity.resources.getDimensionPixelSize(maximum), text.autoSizeMaxTextSize)
+            }
+            listOf(R.id.tvUnpaidCountLabel, R.id.tvPartialCountLabel, R.id.tvOverdueCountLabel).forEach { id ->
+                val text = root.findViewById<TextView>(id)
+                assertNotNull(text.compoundDrawablesRelative[0])
+                assertNotNull(text.compoundDrawableTintList)
+            }
+        } finally {
+            controller.pause().stop().destroy()
+        }
+    }
+
     @Test
     fun screensDialogsSheetsAndRowsInflateWithAppTheme() {
         val controller = Robolectric.buildActivity(Activity::class.java)

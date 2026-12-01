@@ -20,7 +20,7 @@
         android:paddingBottom="@dimen/roomkit_size_24">
 
         <!-- Header: Greeting, Title & Property Name -->
-        <androidx.appcompat.widget.AppCompatTextView
+        <android.widget.TextView
             android:id="@+id/tvGreeting"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -29,7 +29,7 @@
             android:textSize="@dimen/roomkit_text_14"
             tools:text="Good afternoon" />
 
-        <androidx.appcompat.widget.AppCompatTextView
+        <android.widget.TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/roomkit_size_6"
@@ -40,7 +40,7 @@
             android:textSize="@dimen/roomkit_text_30"
             android:textStyle="bold" />
 
-        <androidx.appcompat.widget.AppCompatTextView
+        <android.widget.TextView
             android:id="@+id/tvPropertyName"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -123,7 +123,7 @@
                     </LinearLayout>
 
                     <!-- Outstanding Total -->
-                    <androidx.appcompat.widget.AppCompatTextView
+                    <android.widget.TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/roomkit_size_16"
@@ -132,7 +132,7 @@
                         android:textColor="@color/roomkit_text_secondary"
                         android:textSize="@dimen/roomkit_text_14" />
 
-                    <androidx.appcompat.widget.AppCompatTextView
+                    <android.widget.TextView
                         android:id="@+id/tvOutstandingAmount"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -142,10 +142,10 @@
                         android:textColor="@color/roomkit_text_primary"
                         android:textSize="@dimen/roomkit_text_30"
                         android:textStyle="bold"
-                        app:autoSizeMaxTextSize="@dimen/roomkit_text_30"
-                        app:autoSizeMinTextSize="@dimen/roomkit_text_18"
-                        app:autoSizeStepGranularity="@dimen/roomkit_text_1"
-                        app:autoSizeTextType="uniform"
+                        android:autoSizeMaxTextSize="@dimen/roomkit_text_30"
+                        android:autoSizeMinTextSize="@dimen/roomkit_text_18"
+                        android:autoSizeStepGranularity="@dimen/roomkit_text_1"
+                        android:autoSizeTextType="uniform"
                         tools:text="1,746,000 KHR" />
 
                     <View
@@ -170,7 +170,7 @@
                             android:orientation="vertical"
                             android:paddingEnd="@dimen/roomkit_size_12">
 
-                            <androidx.appcompat.widget.AppCompatTextView
+                            <android.widget.TextView
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="sans"
@@ -178,7 +178,7 @@
                                 android:textColor="@color/roomkit_text_secondary"
                                 android:textSize="@dimen/roomkit_text_14" />
 
-                            <androidx.appcompat.widget.AppCompatTextView
+                            <android.widget.TextView
                                 android:id="@+id/tvBilledAmount"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
@@ -188,10 +188,10 @@
                                 android:textColor="@color/roomkit_text_primary"
                                 android:textSize="@dimen/roomkit_text_18"
                                 android:textStyle="bold"
-                                app:autoSizeMaxTextSize="@dimen/roomkit_text_18"
-                                app:autoSizeMinTextSize="@dimen/roomkit_text_11"
-                                app:autoSizeStepGranularity="@dimen/roomkit_text_1"
-                                app:autoSizeTextType="uniform"
+                                android:autoSizeMaxTextSize="@dimen/roomkit_text_18"
+                                android:autoSizeMinTextSize="@dimen/roomkit_text_11"
+                                android:autoSizeStepGranularity="@dimen/roomkit_text_1"
+                                android:autoSizeTextType="uniform"
                                 tools:text="1,746,000 KHR" />
                         </LinearLayout>
 
@@ -207,7 +207,7 @@
                             android:orientation="vertical"
                             android:paddingStart="@dimen/roomkit_size_16">
 
-                            <androidx.appcompat.widget.AppCompatTextView
+                            <android.widget.TextView
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="sans"
@@ -215,7 +215,7 @@
                                 android:textColor="@color/roomkit_text_secondary"
                                 android:textSize="@dimen/roomkit_text_14" />
 
-                            <androidx.appcompat.widget.AppCompatTextView
+                            <android.widget.TextView
                                 android:id="@+id/tvCollectedAmount"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
@@ -225,10 +225,10 @@
                                 android:textColor="@color/roomkit_success"
                                 android:textSize="@dimen/roomkit_text_18"
                                 android:textStyle="bold"
-                                app:autoSizeMaxTextSize="@dimen/roomkit_text_18"
-                                app:autoSizeMinTextSize="@dimen/roomkit_text_11"
-                                app:autoSizeStepGranularity="@dimen/roomkit_text_1"
-                                app:autoSizeTextType="uniform"
+                                android:autoSizeMaxTextSize="@dimen/roomkit_text_18"
+                                android:autoSizeMinTextSize="@dimen/roomkit_text_11"
+                                android:autoSizeStepGranularity="@dimen/roomkit_text_1"
+                                android:autoSizeTextType="uniform"
                                 tools:text="0 KHR" />
                         </LinearLayout>
                     </LinearLayout>
@@ -246,7 +246,7 @@
                         app:trackCornerRadius="@dimen/roomkit_spacing_xs"
                         app:trackThickness="@dimen/roomkit_size_8" />
 
-                    <androidx.appcompat.widget.AppCompatTextView
+                    <android.widget.TextView
                         android:id="@+id/tvCollectionPercent"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -270,7 +270,7 @@
                             android:gravity="center_vertical"
                             android:orientation="horizontal">
 
-                            <androidx.appcompat.widget.AppCompatTextView
+                            <android.widget.TextView
                                 android:id="@+id/tvUnpaidCountLabel"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
@@ -285,11 +285,11 @@
                                 android:textColor="@color/roomkit_warning"
                                 android:textSize="@dimen/roomkit_text_12"
                                 android:textStyle="bold"
-                                app:drawableStartCompat="@drawable/ic_rd_status_dot"
-                                app:drawableTint="@color/roomkit_warning"
+                                android:drawableStart="@drawable/ic_rd_status_dot"
+                                android:drawableTint="@color/roomkit_warning"
                                 tools:text="1 unpaid" />
 
-                            <androidx.appcompat.widget.AppCompatTextView
+                            <android.widget.TextView
                                 android:id="@+id/tvPartialCountLabel"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
@@ -305,11 +305,11 @@
                                 android:textSize="@dimen/roomkit_text_12"
                                 android:textStyle="bold"
                                 android:visibility="gone"
-                                app:drawableStartCompat="@drawable/ic_rd_status_dot"
-                                app:drawableTint="@color/roomkit_warning"
+                                android:drawableStart="@drawable/ic_rd_status_dot"
+                                android:drawableTint="@color/roomkit_warning"
                                 tools:text="1 partial" />
 
-                            <androidx.appcompat.widget.AppCompatTextView
+                            <android.widget.TextView
                                 android:id="@+id/tvOverdueCountLabel"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
@@ -324,8 +324,8 @@
                                 android:textColor="@color/roomkit_text_secondary"
                                 android:textSize="@dimen/roomkit_text_12"
                                 android:textStyle="bold"
-                                app:drawableStartCompat="@drawable/ic_rd_status_dot"
-                                app:drawableTint="@color/roomkit_text_secondary"
+                                android:drawableStart="@drawable/ic_rd_status_dot"
+                                android:drawableTint="@color/roomkit_text_secondary"
                                 tools:text="0 overdue" />
                         </LinearLayout>
                     </HorizontalScrollView>
@@ -356,7 +356,7 @@
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
 
-                        <androidx.appcompat.widget.AppCompatTextView
+                        <android.widget.TextView
                             android:layout_width="@dimen/roomkit_size_0"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
@@ -402,7 +402,7 @@
                             android:orientation="vertical"
                             android:paddingStart="@dimen/roomkit_size_8">
 
-                            <androidx.appcompat.widget.AppCompatTextView
+                            <android.widget.TextView
                                 android:id="@+id/tvTotalRoomsCount"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
@@ -412,7 +412,7 @@
                                 android:textStyle="bold"
                                 tools:text="14" />
 
-                            <androidx.appcompat.widget.AppCompatTextView
+                            <android.widget.TextView
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="@dimen/roomkit_stroke_width_focused"
@@ -435,7 +435,7 @@
                             android:orientation="vertical"
                             android:paddingStart="@dimen/roomkit_size_8">
 
-                            <androidx.appcompat.widget.AppCompatTextView
+                            <android.widget.TextView
                                 android:id="@+id/tvOccupiedRoomsCount"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
@@ -445,7 +445,7 @@
                                 android:textStyle="bold"
                                 tools:text="14" />
 
-                            <androidx.appcompat.widget.AppCompatTextView
+                            <android.widget.TextView
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="@dimen/roomkit_stroke_width_focused"
@@ -468,7 +468,7 @@
                             android:orientation="vertical"
                             android:paddingStart="@dimen/roomkit_size_8">
 
-                            <androidx.appcompat.widget.AppCompatTextView
+                            <android.widget.TextView
                                 android:id="@+id/tvVacantRoomsCount"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
@@ -478,7 +478,7 @@
                                 android:textStyle="bold"
                                 tools:text="14" />
 
-                            <androidx.appcompat.widget.AppCompatTextView
+                            <android.widget.TextView
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="@dimen/roomkit_stroke_width_focused"
@@ -498,7 +498,7 @@
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
 
-                        <androidx.appcompat.widget.AppCompatTextView
+                        <android.widget.TextView
                             android:id="@+id/tvOccupancyPercent"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -532,7 +532,7 @@
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
-                <androidx.appcompat.widget.AppCompatTextView
+                <android.widget.TextView
                     android:layout_width="@dimen/roomkit_size_0"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -608,7 +608,7 @@
                     android:orientation="vertical"
                     android:padding="@dimen/roomkit_size_20">
 
-                    <androidx.appcompat.widget.AppCompatTextView
+                    <android.widget.TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:fontFamily="sans"
@@ -617,7 +617,7 @@
                         android:textSize="@dimen/roomkit_text_16"
                         android:textStyle="bold" />
 
-                    <androidx.appcompat.widget.AppCompatTextView
+                    <android.widget.TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/roomkit_size_6"
