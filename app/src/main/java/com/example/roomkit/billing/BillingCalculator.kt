@@ -1,6 +1,5 @@
 package com.example.roomkit.billing
 
-/** Pure billing arithmetic in whole KHR. No exchange-rate conversion. */
 object BillingCalculator {
     data class BillingInput(
         val rentKhr: Long,

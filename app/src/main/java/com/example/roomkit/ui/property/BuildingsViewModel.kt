@@ -31,35 +31,27 @@ class BuildingsViewModel(
 
     private val searchQuery = MutableStateFlow("")
 
-    val buildings: StateFlow<List<BuildingWithStats>> =
-        searchQuery
-            .flatMapLatest { query ->
-                repository.getBuildings(query)
-            }
-            .stateIn(
-                scope = viewModelScope,
-                started = SharingStarted.WhileSubscribed(5_000),
-                initialValue = emptyList()
-            )
+    val buildings: StateFlow<List<BuildingWithStats>> = searchQuery
+        .flatMapLatest { query -> repository.getBuildings(query) }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = emptyList()
+        )
 
-    val summary: StateFlow<OverallSummary> =
-        buildings
-            .map { properties ->
-                OverallSummary(
-                    totalBuildings = properties.size,
-                    totalRooms = properties.sumOf {
-                        it.totalRooms
-                    },
-                    totalOccupied = properties.sumOf {
-                        it.occupiedRooms
-                    }
-                )
-            }
-            .stateIn(
-                scope = viewModelScope,
-                started = SharingStarted.WhileSubscribed(5_000),
-                initialValue = OverallSummary()
+    val summary: StateFlow<OverallSummary> = buildings
+        .map { properties ->
+            OverallSummary(
+                totalBuildings = properties.size,
+                totalRooms = properties.sumOf { it.totalRooms },
+                totalOccupied = properties.sumOf { it.occupiedRooms }
             )
+        }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = OverallSummary()
+        )
 
     fun onSearchQueryChanged(query: String) {
         searchQuery.value = query.trim()

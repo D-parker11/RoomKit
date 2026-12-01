@@ -13,7 +13,6 @@ import android.print.*
 import android.print.pdf.PrintedPdfDocument
 import java.io.FileOutputStream
 
-/** Respects printer media, printable margins, cancellation and requested page ranges. */
 class InvoicePrintAdapter(
     private val context: Context,
     private val uri: Uri,

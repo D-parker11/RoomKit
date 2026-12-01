@@ -20,8 +20,6 @@ import android.text.TextPaint
 import com.example.roomkit.data.repository.PaymentSettingsRepository
 import com.example.roomkit.payments.khqr.KhqrImages
 import java.util.Locale
-
-/** Reference-style bilingual layout, proportionally fitted to portrait A4 or A5. */
 object InvoicePdfGenerator {
     private const val MAX_INLINE_PAYMENTS = 3
 
