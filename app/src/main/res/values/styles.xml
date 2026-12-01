@@ -278,7 +278,7 @@
         <item name="boxBackgroundColor">@color/roomkit_field</item>
         <item name="boxStrokeColor">@color/roomkit_input_outline_info</item>
         <item name="android:textColorHint">@color/roomkit_slate_light</item>
-        <item name="hintTextColor">@color/roomkit_accent</item>
+        <item name="hintTextColor">@color/roomkit_black</item>
     </style>
     <style name="Widget.RoomKit.Input.AccentDropdown" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
         <item name="boxCornerRadiusTopStart">@dimen/roomkit_size_12</item>
@@ -290,7 +290,7 @@
         <item name="boxStrokeWidth">@dimen/roomkit_stroke_width</item>
         <item name="boxStrokeWidthFocused">@dimen/roomkit_stroke_width_focused</item>
         <item name="android:textColorHint">@color/roomkit_slate_light</item>
-        <item name="hintTextColor">@color/roomkit_accent</item>
+        <item name="hintTextColor">@color/roomkit_black</item>
         <item name="endIconTint">@color/roomkit_slate_light</item>
     </style>
     <style name="Widget.RoomKit.EditText.Accent" parent="Widget.MaterialComponents.TextInputEditText.OutlinedBox">
