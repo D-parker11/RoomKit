@@ -843,4 +843,29 @@ Payments received are not profit. Expenses and deposit refunds are not deducted 
     <string name="roomkit_room_archive_hint">Archive to keep the room’s history. Rooms with tenancy or billing history cannot be deleted.</string>
     <string name="roomkit_archive_room">Archive room</string>
     <string name="roomkit_delete_room">Delete room</string>
+    <string name="rpt_month_placeholder" translatable="false">November 2026</string>
+    <string name="rpt_no_monthly_activity">No billing activity in this month. Current property totals are shown below.</string>
+    <string name="rpt_payment_trend">Payment trend</string>
+    <string name="rpt_received_selected_month">Received in selected month</string>
+    <string name="rpt_invoice_payments_only">Invoice payments only · Deposit allocations excluded</string>
+    <string name="rpt_active_tenancies_today">Today · Active tenancies</string>
+    <string name="rpt_not_occupied">Not occupied</string>
+    <string name="rpt_billing_summary">Billing summary</string>
+    <string name="rpt_settled_to_date">Settled to date</string>
+    <string name="rpt_settlement_rate">Settlement rate</string>
+    <string name="rpt_settlement_note">Includes all active payments and applied deposits for these invoices.</string>
+    <string name="rpt_utility_usage">Utility usage</string>
+    <string name="rpt_billed_usage_snapshots">Billed usage · Issued invoice snapshots</string>
+    <string name="rpt_metered_water">Metered water</string>
+    <string name="rpt_fixed_water_usage_note">Fixed-fee water has no metered usage.</string>
+    <string name="rpt_view_detailed_breakdown">View detailed breakdown</string>
+    <string name="rpt_billed_charges_title">Billed charges</string>
+    <string name="rpt_payment_methods_title">Payments by method</string>
+    <string name="rpt_deposit_applied_note">Deposit applied is not new cash received.</string>
+    <string name="rpt_property_balances_now">Property balances · now</string>
+    <string name="rpt_all_outstanding_label">All outstanding</string>
+    <string name="rpt_all_overdue_label">All overdue</string>
+    <string name="rpt_pending_refunds_label">Pending refunds</string>
+    <string name="rpt_about_figures">About these figures</string>
+    <string name="rpt_figures_explanation">Months use Cambodia time. Billed totals follow the invoice billing month; received payments follow their payment date. Drafts, void invoices and voided payments are excluded. Balances and occupancy are current, not historical month-end snapshots. Payments received are not profit.</string>
 </resources>
