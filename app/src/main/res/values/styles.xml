@@ -410,7 +410,7 @@
         <item name="android:accessibilityHeading">true</item>
     </style>
     <style name="TextAppearance.RoomKit.Body.Muted" parent="TextAppearance.MaterialComponents.Body1">
-        <item name="android:fontFamily">sans</item>
+        <item name="android:fontFamily">sans-serif</item>
         <item name="android:textSize">@dimen/roomkit_text_14</item>
         <item name="android:textColor">@color/roomkit_text_secondary</item>
     </style>
