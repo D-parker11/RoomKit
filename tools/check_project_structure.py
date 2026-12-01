@@ -45,11 +45,17 @@ def main():
     if DATABASE not in classes or LEGACY_WORKER not in classes:
         errors.append('Database or scheduled-worker compatibility identity changed')
     references = 0
+    # Android resolves a leading dot against the app namespace. Preview contexts
+    # use the same shorthand and must be validated too, not only full names.
+    build = (ROOT / 'app/build.gradle.kts').read_text()
+    namespace = re.search(r'\bnamespace\s*=\s*"([\w.]+)"', build)[1]
     for path in (ROOT / 'app/src/main').rglob('*.xml'):
         for node in ET.parse(path).iter():
             candidates = [node.tag] + [value for key, value in node.attrib.items()
                                        if key.endswith('}name') or key.endswith('}context')]
             for value in candidates:
+                if value.startswith('.'):
+                    value = namespace + value
                 if value.startswith(('com.example.roomkit.', 'com.roomkit.')):
                     if value not in classes:
                         errors.append(f'Unknown Android XML class: {value} in {path.name}')

@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:background="@color/roomkit_background"
     android:orientation="vertical"
-    tools:context=".Date.Ui.Room.EditRoomFragment">
+    tools:context=".ui.rooms.EditRoomFragment">
 
     <!-- Toolbar -->
     <LinearLayout
@@ -21,19 +21,19 @@
             android:layout_width="@dimen/roomkit_touch_target"
             android:layout_height="@dimen/roomkit_touch_target"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Go back"
+            android:contentDescription="@string/replacement_back"
             android:padding="@dimen/roomkit_size_12"
             app:srcCompat="@drawable/ic_arrow_back"
             app:tint="@color/roomkit_text_primary" />
 
         <TextView
             android:id="@+id/tvHeaderTitle"
-            android:layout_width="@dimen/roomkit_size_0"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:fontFamily="sans-serif-medium"
             android:gravity="center"
-            android:text="Edit room"
+            android:text="@string/roomkit_edit_room"
             android:textColor="@color/roomkit_text_primary"
             android:textSize="@dimen/roomkit_text_18" />
 
@@ -45,7 +45,7 @@
     <androidx.core.widget.NestedScrollView
         android:id="@+id/scrollEditRoom"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/roomkit_size_0"
+        android:layout_height="0dp"
         android:layout_weight="1"
         android:clipToPadding="false"
         android:fillViewport="true"
@@ -62,7 +62,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="PROPERTY"
+                android:text="@string/rks2_property_section"
                 android:textColor="@color/roomkit_text_secondary"
                 android:textSize="@dimen/roomkit_text_11"
                 android:fontFamily="sans-serif-medium"
@@ -76,7 +76,7 @@
                 android:fontFamily="sans-serif-medium"
                 android:textColor="@color/roomkit_text_primary"
                 android:textSize="@dimen/roomkit_text_20"
-                tools:text="Proser" />
+                tools:text="Example property" />
 
             <!-- Occupied notice -->
             <com.google.android.material.card.MaterialCardView
@@ -101,7 +101,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:fontFamily="sans-serif-medium"
-                        android:text="Room currently occupied"
+                        android:text="@string/roomkit_room_occupied"
                         android:textColor="@color/roomkit_text_primary"
                         android:textSize="@dimen/roomkit_text_14" />
 
@@ -110,7 +110,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/roomkit_size_6"
                         android:lineSpacingExtra="@dimen/roomkit_size_3"
-                        android:text="Default rent changes apply to future tenancies. Current tenant charges and past invoices stay unchanged."
+                        android:text="@string/roomkit_room_rent_notice"
                         android:textColor="@color/roomkit_text_secondary"
                         android:textSize="@dimen/roomkit_text_13" />
                 </LinearLayout>
@@ -122,7 +122,7 @@
                 android:layout_marginTop="@dimen/roomkit_spacing_xxl"
                 android:layout_marginBottom="@dimen/roomkit_size_16"
                 android:fontFamily="sans-serif-medium"
-                android:text="Room details"
+                android:text="@string/ar_details"
                 android:textColor="@color/roomkit_text_primary"
                 android:textSize="@dimen/roomkit_text_17" />
 
@@ -135,11 +135,11 @@
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/tilRoomNumber"
                     style="@style/Widget.RoomKit.Input"
-                    android:layout_width="@dimen/roomkit_size_0"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="@dimen/roomkit_size_12"
                     android:layout_weight="1"
-                    android:hint="Room number *">
+                    android:hint="@string/ar_room_number">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etRoomNumber"
@@ -154,10 +154,10 @@
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/tilFloor"
                     style="@style/Widget.RoomKit.Input"
-                    android:layout_width="@dimen/roomkit_size_0"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:hint="Floor">
+                    android:hint="@string/roomkit_floor">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etFloor"
@@ -176,7 +176,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/roomkit_size_16"
-                android:hint="Room type">
+                android:hint="@string/roomkit_room_type">
 
                 <com.google.android.material.textfield.MaterialAutoCompleteTextView
                     android:id="@+id/actvRoomType"
@@ -193,7 +193,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/roomkit_size_16"
-                android:hint="Notes · optional">
+                android:hint="@string/roomkit_notes_optional">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etNotes"
@@ -209,7 +209,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/roomkit_size_8"
-                android:text="Private notes for your reference."
+                android:text="@string/roomkit_private_notes_hint"
                 android:textColor="@color/roomkit_text_secondary"
                 android:textSize="@dimen/roomkit_text_12" />
 
@@ -218,7 +218,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/roomkit_spacing_xxl"
                 android:fontFamily="sans-serif-medium"
-                android:text="Default pricing"
+                android:text="@string/roomkit_default_pricing"
                 android:textColor="@color/roomkit_text_primary"
                 android:textSize="@dimen/roomkit_text_17" />
 
@@ -227,7 +227,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/roomkit_size_6"
                 android:layout_marginBottom="@dimen/roomkit_size_16"
-                android:text="Used when creating a new tenancy."
+                android:text="@string/roomkit_default_pricing_hint"
                 android:textColor="@color/roomkit_text_secondary"
                 android:textSize="@dimen/roomkit_text_13" />
 
@@ -236,8 +236,8 @@
                 style="@style/Widget.RoomKit.Input"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Monthly rent *"
-                app:suffixText="KHR"
+                android:hint="@string/ar_monthly_rent"
+                app:suffixText="@string/replacement_khr"
                 app:suffixTextColor="@color/roomkit_text_secondary">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -269,7 +269,7 @@
                     android:padding="@dimen/roomkit_size_16">
 
                     <LinearLayout
-                        android:layout_width="@dimen/roomkit_size_0"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:orientation="vertical">
@@ -278,7 +278,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="sans-serif-medium"
-                            android:text="Occupancy"
+                            android:text="@string/rp_occupancy"
                             android:textColor="@color/roomkit_text_primary"
                             android:textSize="@dimen/roomkit_text_14" />
 
@@ -286,7 +286,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/roomkit_spacing_xs"
-                            android:text="Managed by tenancy"
+                            android:text="@string/roomkit_occupancy_managed_by_tenancy"
                             android:textColor="@color/roomkit_text_secondary"
                             android:textSize="@dimen/roomkit_text_12" />
                     </LinearLayout>
@@ -308,7 +308,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/roomkit_spacing_xxl"
                 android:fontFamily="sans-serif-medium"
-                android:text="Room management"
+                android:text="@string/roomkit_room_management"
                 android:textColor="@color/roomkit_text_primary"
                 android:textSize="@dimen/roomkit_text_17" />
 
@@ -318,7 +318,7 @@
                 android:layout_marginTop="@dimen/roomkit_size_6"
                 android:layout_marginBottom="@dimen/roomkit_size_12"
                 android:lineSpacingExtra="@dimen/roomkit_size_3"
-                android:text="Archive to keep the room’s history. Rooms with tenancy or billing history cannot be deleted."
+                android:text="@string/roomkit_room_archive_hint"
                 android:textColor="@color/roomkit_text_secondary"
                 android:textSize="@dimen/roomkit_text_13" />
 
@@ -330,7 +330,7 @@
                 android:insetTop="@dimen/roomkit_size_0"
                 android:insetBottom="@dimen/roomkit_size_0"
                 android:letterSpacing="0"
-                android:text="Archive room"
+                android:text="@string/roomkit_archive_room"
                 android:textAllCaps="false"
                 android:textColor="@color/roomkit_text_primary"
                 android:textSize="@dimen/roomkit_text_14"
@@ -347,7 +347,7 @@
                 android:insetBottom="@dimen/roomkit_size_0"
                 android:layout_marginTop="@dimen/roomkit_size_8"
                 android:letterSpacing="0"
-                android:text="Delete room"
+                android:text="@string/roomkit_delete_room"
                 android:textAllCaps="false"
                 android:textColor="@color/roomkit_error_dark"
                 android:textSize="@dimen/roomkit_text_14"
@@ -392,7 +392,7 @@
             android:insetTop="@dimen/roomkit_size_0"
             android:insetBottom="@dimen/roomkit_size_0"
             android:letterSpacing="0"
-            android:text="Save changes"
+            android:text="@string/rk_property_save"
             android:textAllCaps="false"
             android:textColor="@color/roomkit_white"
             android:textSize="@dimen/roomkit_text_16"
