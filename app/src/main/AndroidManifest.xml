@@ -33,7 +33,7 @@
                 android:resource="@xml/file_paths" />
         </provider>
         <provider
-            android:name="com.example.roomkit.Date.Payment.PaymentFileProvider"
+            android:name="com.example.roomkit.core.files.PaymentFileProvider"
             android:authorities="${applicationId}.paymentfiles"
             android:exported="false"
             android:grantUriPermissions="true">

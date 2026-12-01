@@ -5,9 +5,9 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.sqlite.db.SupportSQLiteDatabase
 import androidx.test.core.app.ApplicationProvider
-import com.example.roomkit.Date.Local.Entity.*
-import com.example.roomkit.Date.Repositories.MoveOutInput
-import com.example.roomkit.Date.Repositories.MoveOutRepository
+import com.example.roomkit.data.local.entity.*
+import com.example.roomkit.data.repository.MoveOutInput
+import com.example.roomkit.data.repository.MoveOutRepository
 import com.roomkit.data.local.AppDatabase
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -31,9 +31,9 @@ class MoveOutSettlementValidationTest {
         db = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java)
             .addCallback(object : RoomDatabase.Callback() {
                 override fun onCreate(sql: SupportSQLiteDatabase) {
-                    com.roomkit.Date.Local.Scheme.MeterHistorySchema.installGuards(sql)
-                    com.roomkit.Date.Local.Scheme.PropertyConstraintSchema.installGuards(sql)
-                    com.roomkit.Date.Local.Scheme.Phase3Schema.installGuards(sql)
+                    com.example.roomkit.data.local.migration.MeterHistorySchema.installGuards(sql)
+                    com.example.roomkit.data.local.migration.PropertyConstraintSchema.installGuards(sql)
+                    com.example.roomkit.data.local.migration.Phase3Schema.installGuards(sql)
                 }
             }).build()
         val now = System.currentTimeMillis()

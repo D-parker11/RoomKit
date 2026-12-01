@@ -1,7 +1,7 @@
 package com.example.roomkit
 
-import com.example.roomkit.Date.Local.Entity.MeterReadingEntity
-import com.example.roomkit.Date.Ui.Room.RoomDetailFragment
+import com.example.roomkit.data.local.entity.MeterReadingEntity
+import com.example.roomkit.ui.rooms.RoomDetailFragment
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith

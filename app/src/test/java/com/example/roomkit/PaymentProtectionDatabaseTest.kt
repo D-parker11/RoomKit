@@ -5,19 +5,19 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.sqlite.db.SupportSQLiteDatabase
 import androidx.test.core.app.ApplicationProvider
-import com.example.roomkit.Date.Local.Entity.*
-import com.example.roomkit.Date.Repositories.phase3Billing
-import com.roomkit.Date.Local.Scheme.MeterHistorySchema
-import com.roomkit.Date.Local.Scheme.Phase3Schema
-import com.roomkit.Date.Local.Scheme.PropertyConstraintSchema
+import com.example.roomkit.data.local.entity.*
+import com.example.roomkit.data.local.migration.MeterHistorySchema
+import com.example.roomkit.data.local.migration.Phase3Schema
+import com.example.roomkit.data.local.migration.PropertyConstraintSchema
+import com.example.roomkit.data.repository.phase3Billing
 import com.roomkit.data.local.AppDatabase
+import java.time.YearMonth
+import java.time.ZoneId
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test
-import java.time.YearMonth
-import java.time.ZoneId
 
 @org.junit.runner.RunWith(org.robolectric.RobolectricTestRunner::class)
 @org.robolectric.annotation.Config(sdk=[30], manifest=org.robolectric.annotation.Config.NONE)
@@ -75,9 +75,9 @@ class PaymentProtectionDatabaseTest {
         assertEquals(payments, db.paymentDao().getPaymentsForInvoice(id))
         assertEquals(items, db.invoiceItemDao().getForInvoice(id))
         assertEquals(readings, db.meterReadingDao().getForTenancy(tenancyId))
-        val state = com.example.roomkit.Date.Billing.InvoiceStatusResolver.resolve(
+        val state = com.example.roomkit.billing.InvoiceStatusResolver.resolve(
             invoice.status, invoice.totalKhr, invoice.amountPaidKhr, invoice.dueDate)
-        assertEquals(com.example.roomkit.Date.Billing.DocumentStatus.ISSUED, state.documentStatus)
-        assertEquals(com.example.roomkit.Date.Billing.PaymentStatus.PARTIALLY_PAID, state.paymentStatus)
+        assertEquals(com.example.roomkit.billing.DocumentStatus.ISSUED, state.documentStatus)
+        assertEquals(com.example.roomkit.billing.PaymentStatus.PARTIALLY_PAID, state.paymentStatus)
     }
 }

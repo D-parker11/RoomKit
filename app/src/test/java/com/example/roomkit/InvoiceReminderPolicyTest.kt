@@ -1,11 +1,11 @@
 package com.example.roomkit
 
-import com.example.roomkit.Date.Reminders.InvoiceReminderPolicy
+import com.example.roomkit.reminders.InvoiceReminderPolicy
+import java.util.Calendar
+import java.util.TimeZone
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Test
-import java.util.Calendar
-import java.util.TimeZone
 
 class InvoiceReminderPolicyTest {
     private fun cambodiaDate(year: Int, month: Int, day: Int): Long = Calendar.getInstance(

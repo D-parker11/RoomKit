@@ -13,8 +13,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
-import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.os.bundleOf
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.Lifecycle
@@ -23,10 +23,10 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import androidx.navigation.fragment.NavHostFragment
-import com.example.roomkit.Date.Reminders.InvoiceReminderNotifications
-import com.example.roomkit.Date.Reminders.InvoiceReminderScheduler
-import com.example.roomkit.Date.Ui.Reminders.RemindersViewModel
 import com.example.roomkit.databinding.ActivityMainBinding
+import com.example.roomkit.reminders.InvoiceReminderNotifications
+import com.example.roomkit.reminders.InvoiceReminderScheduler
+import com.example.roomkit.ui.reminders.RemindersViewModel
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {

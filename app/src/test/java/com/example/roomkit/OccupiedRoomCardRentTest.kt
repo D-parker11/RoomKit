@@ -1,12 +1,12 @@
 package com.example.roomkit
 
+import android.content.Context
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
-import android.content.Context
-import com.example.roomkit.Date.Local.Entity.BuildingEntity
-import com.example.roomkit.Date.Local.Entity.RoomEntity
-import com.example.roomkit.Date.Local.Entity.TenancyEntity
-import com.example.roomkit.Date.Local.Entity.TenantEntity
+import com.example.roomkit.data.local.entity.BuildingEntity
+import com.example.roomkit.data.local.entity.RoomEntity
+import com.example.roomkit.data.local.entity.TenancyEntity
+import com.example.roomkit.data.local.entity.TenantEntity
 import com.roomkit.data.local.AppDatabase
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.example.roomkit.Date.Ui.Common.BoundedDialogLayout
+<com.example.roomkit.ui.common.BoundedDialogLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -62,4 +62,4 @@
             android:singleLine="false"
             android:text="@android:string/cancel" />
     </LinearLayout>
-</com.example.roomkit.Date.Ui.Common.BoundedDialogLayout>
+</com.example.roomkit.ui.common.BoundedDialogLayout>

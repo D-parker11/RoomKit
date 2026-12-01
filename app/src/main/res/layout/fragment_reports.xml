@@ -233,7 +233,7 @@
                         android:textColor="@color/roomkit_slate_500"
                         android:textSize="@dimen/roomkit_text_12" />
 
-                    <com.example.roomkit.Date.Reports.PaymentTrendView
+                    <com.example.roomkit.ui.reports.PaymentTrendView
                         android:id="@+id/rptTrend"
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/roomkit_size_200"
@@ -314,7 +314,7 @@
                         android:layout_marginTop="@dimen/roomkit_size_16"
                         android:gravity="center_vertical">
 
-                        <com.example.roomkit.Date.Reports.OccupancyRingView
+                        <com.example.roomkit.ui.reports.OccupancyRingView
                             android:id="@+id/rptRing"
                             android:layout_width="@dimen/roomkit_size_112"
                             android:layout_height="@dimen/roomkit_size_132" />

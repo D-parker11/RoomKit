@@ -1,25 +1,25 @@
 package com.example.roomkit
 
 import android.content.Context
-import androidx.work.ExistingWorkPolicy
-import androidx.work.OneTimeWorkRequestBuilder
 import androidx.test.core.app.ApplicationProvider
 import androidx.work.Configuration
+import androidx.work.ExistingWorkPolicy
+import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.testing.SynchronousExecutor
 import androidx.work.testing.WorkManagerTestInitHelper
-import com.example.roomkit.Date.Reminders.InvoiceReminderScheduler
-import com.example.roomkit.Date.Reminders.InvoiceReminderPolicy
 import com.example.roomkit.Date.Workers.InvoiceReminderWorker
+import com.example.roomkit.reminders.InvoiceReminderPolicy
+import com.example.roomkit.reminders.InvoiceReminderScheduler
+import java.util.Calendar
+import java.util.TimeZone
+import java.util.concurrent.TimeUnit
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
-import java.util.Calendar
-import java.util.TimeZone
-import java.util.concurrent.TimeUnit
 
 @RunWith(RobolectricTestRunner::class)
 class InvoiceReminderSchedulerTest {

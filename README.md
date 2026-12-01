@@ -117,3 +117,9 @@ https://github.com/D-parker11/RoomKit
 Month close/reopening and protected JSON backup/restore are available from **More → Month close & backups**. Saved monthly meter readings are read-only. Tap the meter screen's month subtitle to select a past billing period when entering missing readings.
 
 The Room schema is version 11, with a data-preserving migration from version 10. Installation, close eligibility, backup limits and manual acceptance steps are documented in [Phase 3 update](docs/PHASE3_UPDATE.md). Commands actually executed are recorded separately in [Phase 3 verification](docs/PHASE3_VERIFICATION.md).
+
+## Project organization
+
+Source is organized into `data`, `billing`, `payments`, `reminders`, `core`, and feature folders under `ui`. See [the folder guide](docs/project-structure.md) and [source-file move list](docs/source-file-moves.csv).
+
+Run `python3 tools/check_project_structure.py` to check source/package alignment and Android class references.
