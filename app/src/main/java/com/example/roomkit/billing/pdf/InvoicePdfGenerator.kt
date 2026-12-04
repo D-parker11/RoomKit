@@ -5,6 +5,7 @@ package com.example.roomkit.billing.pdf
 import android.content.ContentValues
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Path
@@ -22,11 +23,18 @@ import com.example.roomkit.payments.khqr.KhqrImages
 import java.util.Locale
 object InvoicePdfGenerator {
     private const val MAX_INLINE_PAYMENTS = 3
+    private const val PAGE_WIDTH = 595f
+    private const val MARGIN = 18f
+    private const val FOOTER_RESERVE = 33f
+
+    private fun isIssued(m: InvoicePdfModel) = m.status.trim().uppercase(Locale.ROOT) in
+        setOf("ISSUED", "UNPAID", "PARTIAL", "PARTIALLY_PAID", "PAID", "OVERDUE")
+
+    private fun isReceipt(m: InvoicePdfModel) =
+        isIssued(m) && m.totalKhr > 0 && m.balanceKhr <= 0 && m.amountPaidKhr >= m.totalKhr
 
     private fun totalToPay(m: InvoicePdfModel): Long {
-        val issued = m.status.trim().uppercase(Locale.ROOT) in
-                setOf("ISSUED", "UNPAID", "PARTIAL", "PARTIALLY_PAID", "OVERDUE", "PAID")
-        return if (issued) Math.addExact(m.accountBalance.previousUnpaidKhr, m.balanceKhr) else 0L
+        return if (isIssued(m)) Math.addExact(m.accountBalance.previousUnpaidKhr, m.balanceKhr) else 0L
     }
 
     fun generateAndSavePdf(
@@ -35,56 +43,15 @@ object InvoicePdfGenerator {
         paper: InvoicePaperSize = InvoicePaperSize.selected(context)
     ): Uri {
         require(model.currency == "KHR") { "Unsupported invoice currency." }
-        val status = model.status.trim().uppercase(Locale.ROOT)
-        val issued = status in setOf("ISSUED", "UNPAID", "PARTIAL", "PARTIALLY_PAID", "PAID", "OVERDUE")
-        val receipt = issued && model.totalKhr > 0 && model.balanceKhr <= 0 && model.amountPaidKhr >= model.totalKhr
+        val issued = isIssued(model)
+        val receipt = isReceipt(model)
         val kind = if (receipt) "Receipt" else "Invoice"
         val prefs = PaymentSettingsRepository(context)
         val payment = if (issued && !receipt && model.balanceKhr > 0 && prefs.includeInPdf()) prefs.load() else null
         val qr = payment?.let { KhqrImages.render(it.payload) }
         val pdf = PdfDocument()
         try {
-            fun renderDocument(target: PdfDocument, totalPages: Int): Int {
-                val r = Renderer(context, target, paper, model.invoiceNumberFormatted, kind, totalPages)
-                r.header(
-                    model,
-                    receipt,
-                    when {
-                        status in setOf("VOID", "VOIDED") -> "VOID"
-                        status == "DRAFT" -> "DRAFT"
-                        !issued -> "STATUS UNKNOWN"
-                        receipt -> "PAID"
-                        model.amountPaidKhr > 0 -> "PARTIALLY PAID"
-                        else -> "UNPAID"
-                    }
-                )
-                r.metadata(model, qr)
-                r.table(model)
-                r.summary(model, receipt, payment?.receiver, payment?.bank)
-                r.notes(qr != null, receipt)
-
-                val overflowPayments = model.payments.drop(MAX_INLINE_PAYMENTS)
-                if (overflowPayments.isNotEmpty()) {
-                    r.section("ប្រវត្តិការទូទាត់ (បន្ត)", "Payment history (continued)")
-                    overflowPayments.forEach { p ->
-                        r.paymentEntry(p)
-                    }
-                }
-
-                model.discountReason?.takeIf { it.isNotBlank() }?.let {
-                    r.paragraph("មូលហេតុបញ្ចុះតម្លៃ / Discount reason: $it")
-                }
-                return r.finish()
-            }
-
-            // Measure the identical layout first to print accurate page counts.
-            val preview = PdfDocument()
-            val pageCount = try {
-                renderDocument(preview, 0)
-            } finally {
-                preview.close()
-            }
-            renderDocument(pdf, pageCount)
+            renderDocument(context, pdf, model, paper, qr, payment?.receiver, payment?.bank)
 
             val values = ContentValues().apply {
                 put(
@@ -120,20 +87,124 @@ object InvoicePdfGenerator {
         }
     }
 
+    /** Complete content is measured before drawing; no section can create a second page. */
+    internal fun renderDocument(
+        context: Context,
+        pdf: PdfDocument,
+        model: InvoicePdfModel,
+        paper: InvoicePaperSize,
+        qr: Bitmap? = null,
+        receiver: String? = null,
+        bank: String? = null
+    ): SinglePageFit {
+        val page = pdf.startPage(PdfDocument.PageInfo.Builder(paper.width, paper.height, 1).create())
+        return try {
+            drawDocument(context, page.canvas, model, paper, qr, receiver, bank)
+        } finally {
+            pdf.finishPage(page)
+        }
+    }
+
+    /** Shared canvas layout also allows real text/QR rendering to be regression-tested. */
+    internal fun drawDocument(
+        context: Context,
+        canvas: Canvas,
+        model: InvoicePdfModel,
+        paper: InvoicePaperSize,
+        qr: Bitmap? = null,
+        receiver: String? = null,
+        bank: String? = null
+    ): SinglePageFit {
+        require(model.currency == "KHR") { "Unsupported invoice currency." }
+        val status = model.status.trim().uppercase(Locale.ROOT)
+        val receipt = isReceipt(model)
+        fun content(r: Renderer): Float {
+            r.header(model, receipt, when {
+                status in setOf("VOID", "VOIDED") -> "VOID"
+                status == "DRAFT" -> "DRAFT"
+                !isIssued(model) -> "STATUS UNKNOWN"
+                receipt -> "PAID"
+                model.amountPaidKhr > 0 -> "PARTIALLY PAID"
+                else -> "UNPAID"
+            })
+            r.metadata(model, qr)
+            r.table(model)
+            r.summary(model, receipt, receiver, bank)
+
+            val additionalPayments = model.payments.drop(MAX_INLINE_PAYMENTS)
+            if (additionalPayments.isNotEmpty()) {
+                r.section("ការទូទាត់បន្ថែម", "Additional payments")
+                additionalPayments.forEach { r.paymentEntry(it) }
+            }
+            model.discountReason?.takeIf { it.isNotBlank() }?.let {
+                r.paragraph("មូលហេតុបញ្ចុះតម្លៃ / Discount reason: $it")
+            }
+            r.notes(qr != null, receipt)
+            return r.contentBottom
+        }
+
+        // An empty canvas measures the same StaticLayouts without a full-page bitmap.
+        val measuredBottom = content(Renderer(context, Canvas(), paper, model.invoiceNumberFormatted))
+        val fit = SinglePageFit.calculate(paper, measuredBottom)
+        canvas.save()
+        try {
+            canvas.drawColor(Color.WHITE)
+            val paperScale = paper.width / PAGE_WIDTH
+            canvas.scale(paperScale, paperScale)
+            val r = Renderer(context, canvas, paper, model.invoiceNumberFormatted)
+            canvas.save()
+            try {
+                canvas.translate(fit.offsetX, fit.offsetY)
+                canvas.scale(fit.scale, fit.scale)
+                val drawnBottom = content(r)
+                check(drawnBottom <= measuredBottom + .01f) { "Invoice layout changed while rendering." }
+            } finally {
+                canvas.restore()
+            }
+            // Keep the footer at the paper edge, outside the scaled document content.
+            r.footer()
+        } finally {
+            canvas.restore()
+        }
+        return fit
+    }
+
+    internal data class SinglePageFit(
+        val scale: Float,
+        val offsetX: Float,
+        val offsetY: Float,
+        val contentBottom: Float,
+        val availableBottom: Float
+    ) {
+        val fittedBottom: Float get() = offsetY + contentBottom * scale
+
+        companion object {
+            fun calculate(paper: InvoicePaperSize, contentBottom: Float): SinglePageFit {
+                require(contentBottom.isFinite() && contentBottom > MARGIN) { "Invalid invoice content height." }
+                val bottom = paper.height / (paper.width / PAGE_WIDTH) - FOOTER_RESERVE
+                val scale = minOf(1f, (bottom - MARGIN) / (contentBottom - MARGIN))
+                return SinglePageFit(
+                    scale = scale,
+                    offsetX = PAGE_WIDTH * (1f - scale) / 2f,
+                    offsetY = MARGIN * (1f - scale),
+                    contentBottom = contentBottom,
+                    availableBottom = bottom
+                )
+            }
+        }
+    }
+
     private class Renderer(
         context: Context,
-        private val pdf: PdfDocument,
+        private val canvas: Canvas,
         private val paper: InvoicePaperSize,
-        private val number: String,
-        private val kind: String,
-        private val totalPages: Int
+        private val number: String
     ) {
         // A-series paper has the same aspect ratio. Use one composition on both sizes.
-        private val scale = paper.width / 595f
+        private val scale = paper.width / PAGE_WIDTH
         private val pageHeight = paper.height / scale
-        private val margin = 18f
+        private val margin = MARGIN
         private val width = 559f
-        private val bottom = pageHeight - 33f
 
         private val ink = Color.rgb(15, 23, 42)
         private val navy = Color.rgb(28, 46, 63)
@@ -151,14 +222,8 @@ object InvoicePdfGenerator {
             Typeface.createFromAsset(context.assets, "fonts/NotoSansKhmer-Bold.ttf")
         }.getOrElse { Typeface.create(regular, Typeface.BOLD) }
 
-        private var page: PdfDocument.Page? = null
-        private val canvas get() = requireNotNull(page).canvas
         private var y = margin
-        private var pageNumber = 0
-
-        init {
-            newPage()
-        }
+        val contentBottom: Float get() = y
 
         private fun money(value: Long) = String.format(Locale.US, "%,d KHR", value)
 
@@ -225,24 +290,12 @@ object InvoicePdfGenerator {
             if (p.second.text.isNotEmpty()) draw(p.second, x, top + p.first.height + 1)
         }
 
-        private fun newPage() {
-            pageNumber++
-            page = pdf.startPage(PdfDocument.PageInfo.Builder(paper.width, paper.height, pageNumber).create())
-            canvas.drawColor(Color.WHITE)
-            canvas.scale(scale, scale)
-            y = margin
-            if (pageNumber > 1) {
-                draw(text("RoomKit · $kind · $number · continued", width, 9f, muted), margin, y)
-                y += 24f
-            }
-        }
-
-        private fun closePage() {
+        fun footer() {
             line(margin, pageHeight - 25, margin + width, pageHeight - 25, orange, 1f)
             draw(text("RoomKit · $number", width - 50, 9f, ink, true), margin, pageHeight - 21)
             draw(
                 text(
-                    if (totalPages > 0) "$pageNumber / $totalPages" else "$pageNumber",
+                    "1 / 1",
                     45f,
                     9f,
                     ink,
@@ -252,21 +305,6 @@ object InvoicePdfGenerator {
                 margin + width - 45,
                 pageHeight - 21
             )
-            pdf.finishPage(requireNotNull(page))
-            page = null
-        }
-
-        private fun ensure(height: Float) {
-            require(height <= bottom - margin - 24) { "An invoice section is too tall. Shorten its text before exporting." }
-            if (y + height > bottom) {
-                closePage()
-                newPage()
-            }
-        }
-
-        fun finish(): Int {
-            if (page != null) closePage()
-            return pageNumber
         }
 
         fun header(m: InvoicePdfModel, receipt: Boolean, status: String) {
@@ -366,7 +404,6 @@ object InvoicePdfGenerator {
             val headingB = pair("អតិថិជនទទួលបន្ទុក", "Bill to", col, 14f)
             val headH = maxOf(pairHeight(headingA), pairHeight(headingB)) + 6
             val h = maxOf(headH + infoHeight(left, col), headH + infoHeight(right, col), if (qr != null) 157f else 0f)
-            ensure(h + 12)
             drawPair(headingA, margin, y)
             drawPair(headingB, margin + col + gap, y)
             infoRows(left, margin, y + headH, col)
@@ -409,7 +446,6 @@ object InvoicePdfGenerator {
 
             fun heading() {
                 val h = rowHeight(heads)
-                ensure(h)
                 drawRow(heads, navy, h)
             }
             heading()
@@ -436,12 +472,6 @@ object InvoicePdfGenerator {
                     false
                 )
                 val h = rowHeight(ls)
-                if (y + h > bottom) {
-                    closePage()
-                    newPage()
-                    heading()
-                }
-                ensure(h)
                 drawRow(ls, if (index % 2 == 0) Color.WHITE else pale, h)
             }
             line(margin, y, margin + width, y)
@@ -524,7 +554,7 @@ object InvoicePdfGenerator {
             val dueValue = text(money(totalToPay(m)), col * .47f, 17f, Color.WHITE, true, Layout.Alignment.ALIGN_OPPOSITE)
             val dueH = maxOf(50f, pairHeight(dueLabel) + 14, dueValue.height + 14f)
 
-            // Payment history card directly below Balance due on Page 1
+            // Payment history card directly below the balance due.
             val inlinePayments = m.payments.take(MAX_INLINE_PAYMENTS)
             val historyHeading = pair("ប្រវត្តិការទូទាត់", "Payments on this invoice", innerW, 12f)
             val historyRows = buildPaymentRows(inlinePayments, innerW)
@@ -538,7 +568,6 @@ object InvoicePdfGenerator {
 
             val rightH = totalsH + 12f + dueH + 12f + historyCardH
             val h = maxOf(ph + paymentH + 9 + accountH, rightH)
-            ensure(h + 10)
 
             val top = y
             // Left column: Payment details + Account summary
@@ -603,7 +632,6 @@ object InvoicePdfGenerator {
             }
             val ls = notes.map { pair(it.first, it.second, width - 118, 9f) }
             val h = maxOf(38f, ls.sumOf { (pairHeight(it) + 5).toDouble() }.toFloat()) + 12
-            ensure(h)
             line(margin, y, margin + width, y)
             drawPair(pair("ចំណាំ៖", "Notes", 90f, 12f), margin + 8, y + 9)
             line(margin + 96, y + 8, margin + 96, y + h - 4)
@@ -618,7 +646,6 @@ object InvoicePdfGenerator {
 
         fun section(kh: String, en: String) {
             val p = pair(kh, en, width, 12f)
-            ensure(pairHeight(p) + 45)
             drawPair(p, margin, y)
             y += pairHeight(p) + 7
         }
@@ -627,7 +654,6 @@ object InvoicePdfGenerator {
             val l = text(value, width, 9f, muted)
             for (i in 0 until l.lineCount) {
                 val row = text(value.substring(l.getLineStart(i), l.getLineEnd(i)).trimEnd(), width, 9f, muted)
-                ensure(row.height + 2f)
                 draw(row, margin, y)
                 y += row.height + 2
             }
