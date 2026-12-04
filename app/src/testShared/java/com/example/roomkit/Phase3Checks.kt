@@ -6,26 +6,26 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.sqlite.db.SupportSQLiteDatabase
 import androidx.test.core.app.ApplicationProvider
-import com.example.roomkit.Date.Backup.JsonBackupRepository
-import com.example.roomkit.Date.Backup.BackupCrypto
-import com.example.roomkit.Date.Local.Entity.*
-import com.example.roomkit.Date.Repositories.MonthlyCloseRepository
-import com.example.roomkit.Date.Repositories.phase3Billing
-import com.roomkit.Date.Local.Scheme.MeterHistorySchema
-import com.roomkit.Date.Local.Scheme.Phase3Schema
-import com.roomkit.Date.Local.Scheme.PropertyConstraintSchema
+import com.example.roomkit.data.backup.BackupCrypto
+import com.example.roomkit.data.backup.JsonBackupRepository
+import com.example.roomkit.data.local.entity.*
+import com.example.roomkit.data.local.migration.MeterHistorySchema
+import com.example.roomkit.data.local.migration.Phase3Schema
+import com.example.roomkit.data.local.migration.PropertyConstraintSchema
+import com.example.roomkit.data.repository.MonthlyCloseRepository
+import com.example.roomkit.data.repository.phase3Billing
 import com.roomkit.data.local.AppDatabase
-import kotlinx.coroutines.flow.first
+import java.io.File
+import java.time.YearMonth
+import java.time.ZoneId
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test
-import java.io.File
-import java.time.YearMonth
-import java.time.ZoneId
 
 abstract class Phase3Checks {
     private lateinit var db: AppDatabase
@@ -103,9 +103,9 @@ abstract class Phase3Checks {
         assertEquals("CLOSED",closeRepo().state(month)!!.status);assertEquals(1,closeRepo().history(month).size)
     }
     @Test fun schema11BackupRestoresIntoCurrentSchema12WithSettlementDefaults(): Unit = runBlocking {
-        val moveOut = com.example.roomkit.Date.Repositories.MoveOutRepository(db)
+        val moveOut = com.example.roomkit.data.repository.MoveOutRepository(db)
         val snapshot = moveOut.snapshot(tenancyId)
-        moveOut.complete(moveOut.review(snapshot, com.example.roomkit.Date.Repositories.MoveOutInput(
+        moveOut.complete(moveOut.review(snapshot, com.example.roomkit.data.repository.MoveOutInput(
             date=at+2_000, electricity=130, water=null, additionalRent=0, otherCharges=0,
             chargeReason="", applyDeposit=0, deductions=0, deductionReason="")))
         val repository = JsonBackupRepository(context, db)
@@ -173,8 +173,8 @@ abstract class Phase3Checks {
             val regularId=MonthlyCloseRepository(old,phase3Billing(context,old)).close(month).single()
             assertEquals(140_000L,old.invoiceDao().getInvoiceById(regularId)!!.totalKhr)
             phase3Billing(context,old).recordPayment(regularId,45_000,method="CASH").getOrThrow()
-            val moveOut=com.example.roomkit.Date.Repositories.MoveOutRepository(old)
-            val settlementReview=moveOut.review(moveOut.snapshot(tenancyId),com.example.roomkit.Date.Repositories.MoveOutInput(
+            val moveOut=com.example.roomkit.data.repository.MoveOutRepository(old)
+            val settlementReview=moveOut.review(moveOut.snapshot(tenancyId),com.example.roomkit.data.repository.MoveOutInput(
                 date=at+2_000,electricity=115,water=null,additionalRent=0,otherCharges=0,
                 chargeReason="",applyDeposit=0,deductions=0,deductionReason=""))
             moveOut.complete(settlementReview)
@@ -236,11 +236,11 @@ abstract class Phase3Checks {
         repository.export(Uri.fromFile(fixtureFile),password)
         val outer=org.json.JSONObject(fixtureFile.readText())
         val decoder=java.util.Base64.getDecoder()
-        val plain=com.example.roomkit.Date.Backup.BackupCrypto.decrypt(
-            com.example.roomkit.Date.Backup.BackupCrypto.Envelope(decoder.decode(outer.getString("salt")),decoder.decode(outer.getString("iv")),decoder.decode(outer.getString("data"))),password)
+        val plain=com.example.roomkit.data.backup.BackupCrypto.decrypt(
+            com.example.roomkit.data.backup.BackupCrypto.Envelope(decoder.decode(outer.getString("salt")),decoder.decode(outer.getString("iv")),decoder.decode(outer.getString("data"))),password)
         val payload=org.json.JSONObject(plain.toString(Charsets.UTF_8))
         payload.getJSONObject("tables").getJSONArray("tenancies").getJSONObject(0).put("monthlyRent",-1)
-        val sealed=com.example.roomkit.Date.Backup.BackupCrypto.encrypt(payload.toString().toByteArray(),password)
+        val sealed=com.example.roomkit.data.backup.BackupCrypto.encrypt(payload.toString().toByteArray(),password)
         val encoder=java.util.Base64.getEncoder()
         outer.put("salt",encoder.encodeToString(sealed.salt)).put("iv",encoder.encodeToString(sealed.iv)).put("data",encoder.encodeToString(sealed.ciphertext))
         fixtureFile.writeText(outer.toString())
@@ -255,7 +255,7 @@ abstract class Phase3Checks {
             readingType="METERREPLACEMENT",eventOrdinal=1,meterSequence=1,reason="Damaged meter")
         db.meterReadingDao().insertReading(replacement)
         val next=month.plusMonths(1)
-        val basis=com.example.roomkit.Date.Repositories.MeterHistory.monthly(rows+replacement,next.monthValue,next.year,0)
+        val basis=com.example.roomkit.data.repository.MeterHistory.monthly(rows+replacement,next.monthValue,next.year,0)
         assertEquals(0L,basis.previous);assertEquals(10L,basis.carried);assertEquals(15L,basis.usage(5))
         assertEquals(130L,db.meterReadingDao().getForTenancy(tenancyId).first{it.readingType=="MONTHLY"}.currentReading)
     }
@@ -302,9 +302,9 @@ abstract class Phase3Checks {
         // Regular invoice has already billed usage to 130 and this month's fixed water.
         val regularId = closeRepo().close(month).single()
         closeRepo().reopen(month, "Prepare final settlement")
-        val repository = com.example.roomkit.Date.Repositories.MoveOutRepository(db)
+        val repository = com.example.roomkit.data.repository.MoveOutRepository(db)
         val snapshot = repository.snapshot(tenancyId)
-        val input = com.example.roomkit.Date.Repositories.MoveOutInput(
+        val input = com.example.roomkit.data.repository.MoveOutInput(
             date = at + 2000, electricity = 130, water = null, additionalRent = 0,
             otherCharges = 0, chargeReason = "", applyDeposit = 0, deductions = 0,
             deductionReason = "")

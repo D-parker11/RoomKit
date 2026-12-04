@@ -6,17 +6,17 @@
     app:startDestination="@id/startupFragment">
 
     <fragment android:id="@+id/startupFragment"
-        android:name="com.example.roomkit.Date.Ui.Welcome.StartupFragment"
-        android:label="RoomKit" tools:layout="@layout/fragment_startup" />
+        android:name="com.example.roomkit.ui.onboarding.StartupFragment"
+        android:label="@string/app_name" tools:layout="@layout/fragment_startup" />
     <fragment android:id="@+id/welcomeFragment"
-        android:name="com.example.roomkit.Date.Ui.Welcome.WelcomeFragment"
-        android:label="Welcome" tools:layout="@layout/fragment_welcome" />
+        android:name="com.example.roomkit.ui.onboarding.WelcomeFragment"
+        android:label="@string/roomkit_welcome" tools:layout="@layout/fragment_welcome" />
 
     <!-- Dashboard Fragment -->
     <fragment
         android:id="@+id/dashboardFragment"
-        android:name="com.example.roomkit.Date.Ui.Dashboard.DashboardFragment"
-        android:label="Dashboard"
+        android:name="com.example.roomkit.ui.dashboard.DashboardFragment"
+        android:label="@string/roomkit_dashboard"
         tools:layout="@layout/fragment_dashboard">
 
         <action
@@ -35,8 +35,8 @@
     <!-- Buildings Fragment -->
     <fragment
         android:id="@+id/buildingsFragment"
-        android:name="com.example.roomkit.Date.Ui.Building.BuildingsFragment"
-        android:label="Buildings">
+        android:name="com.example.roomkit.ui.property.BuildingsFragment"
+        android:label="@string/roomkit_buildings">
 
         <action
             android:id="@+id/action_buildingsFragment_to_roomsFragment"
@@ -46,8 +46,8 @@
     <!-- Rooms Fragment -->
     <fragment
         android:id="@+id/roomsFragment"
-        android:name="com.example.roomkit.Date.Ui.Room.RoomsFragment"
-        android:label="Rooms"
+        android:name="com.example.roomkit.ui.rooms.RoomsFragment"
+        android:label="@string/rd_rooms"
         tools:layout="@layout/fragment_rooms">
         <argument
             android:name="buildingId"
@@ -69,8 +69,8 @@
     <!-- Add Room Destination -->
     <fragment
         android:id="@+id/addRoomFragment"
-        android:name="com.example.roomkit.Date.Ui.Room.AddRoomFragment"
-        android:label="Add Room">
+        android:name="com.example.roomkit.ui.rooms.AddRoomFragment"
+        android:label="@string/ar_title">
 
         <argument
             android:name="buildingId"
@@ -80,8 +80,8 @@
     <!-- More Fragment -->
     <fragment
         android:id="@+id/moreFragment"
-        android:name="com.example.roomkit.Date.Ui.More.MoreFragment"
-        android:label="More">
+        android:name="com.example.roomkit.ui.more.MoreFragment"
+        android:label="@string/rb_more">
 
         <action
             android:id="@+id/action_moreFragment_to_remindersFragment"
@@ -95,8 +95,8 @@
     <!-- Tenant List Fragment -->
     <fragment
         android:id="@+id/tenantListFragment"
-        android:name="com.example.roomkit.Date.Ui.Tenant.TenantListFragment"
-        android:label="Tenants">
+        android:name="com.example.roomkit.ui.tenants.TenantListFragment"
+        android:label="@string/rm_tenants">
 
         <action
             android:id="@+id/action_tenantListFragment_to_addTenantFragment"
@@ -110,14 +110,14 @@
     <!-- Add Tenant Fragment -->
     <fragment
         android:id="@+id/addTenantFragment"
-        android:name="com.example.roomkit.Date.Ui.Tenant.AddTenantFragment"
-        android:label="Add Tenant" />
+        android:name="com.example.roomkit.ui.tenants.AddTenantFragment"
+        android:label="@string/roomkit_add_tenant" />
 
     <!-- Tenant Details Fragment -->
     <fragment
         android:id="@+id/tenantDetailsFragment"
-        android:name="com.example.roomkit.Date.Ui.Tenant.TenantDetailsFragment"
-        android:label="Tenant Details">
+        android:name="com.example.roomkit.ui.tenants.TenantDetailsFragment"
+        android:label="@string/roomkit_tenant_details">
 
         <argument
             android:name="tenantId"
@@ -131,8 +131,8 @@
     <!-- Move In Tenant Fragment -->
     <fragment
         android:id="@+id/moveInFragment"
-        android:name="com.example.roomkit.Date.Ui.Tenancy.MoveInFragment"
-        android:label="Move In Tenant">
+        android:name="com.example.roomkit.ui.movein.MoveInFragment"
+        android:label="@string/roomkit_move_in_tenant_title">
 
         <argument
             android:name="presetBuildingId"
@@ -153,8 +153,8 @@
     <!-- Room Detail Fragment (View Room) -->
     <fragment
         android:id="@+id/roomDetailFragment"
-        android:name="com.example.roomkit.Date.Ui.Room.RoomDetailFragment"
-        android:label="Room Detail">
+        android:name="com.example.roomkit.ui.rooms.RoomDetailFragment"
+        android:label="@string/roomkit_room_detail">
 
         <argument
             android:name="roomId"
@@ -180,8 +180,8 @@
     <!-- Meter Reading Fragment -->
     <fragment
         android:id="@+id/meterReadingFragment"
-        android:name="com.example.roomkit.Date.Ui.Meter.MeterReadingFragment"
-        android:label="Meter Reading">
+        android:name="com.example.roomkit.ui.meters.MeterReadingFragment"
+        android:label="@string/roomkit_meter_reading">
 
         <argument
             android:name="roomId"
@@ -197,8 +197,8 @@
     <!-- Invoice Detail Fragment -->
     <fragment
         android:id="@+id/invoiceDetailFragment"
-        android:name="com.example.roomkit.Date.Ui.Billing.InvoiceDetailFragment"
-        android:label="Invoice Detail"
+        android:name="com.example.roomkit.ui.billing.InvoiceDetailFragment"
+        android:label="@string/roomkit_invoice_detail"
         tools:layout="@layout/fragment_invoice_detail">
 
         <argument
@@ -217,8 +217,8 @@
     <!-- Edit Room Fragment -->
     <fragment
         android:id="@+id/editRoomFragment"
-        android:name="com.example.roomkit.Date.Ui.Room.EditRoomFragment"
-        android:label="Edit Room">
+        android:name="com.example.roomkit.ui.rooms.EditRoomFragment"
+        android:label="@string/roomkit_edit_room_title">
 
         <argument
             android:name="roomId"
@@ -229,8 +229,8 @@
     <!-- Invoice Preview Fragment -->
     <fragment
         android:id="@+id/invoicePreviewFragment"
-        android:name="com.example.roomkit.Date.Ui.Billing.InvoicePreviewFragment"
-        android:label="Preview Invoice"
+        android:name="com.example.roomkit.ui.billing.InvoicePreviewFragment"
+        android:label="@string/roomkit_preview_invoice"
         tools:layout="@layout/fragment_invoice_preview">
 
         <argument
@@ -247,8 +247,8 @@
     <!-- Payment QR Fragment -->
     <fragment
         android:id="@+id/paymentQrFragment"
-        android:name="com.example.roomkit.Date.Ui.Billing.PaymentQrFragment"
-        android:label="Payment QR">
+        android:name="com.example.roomkit.ui.billing.PaymentQrFragment"
+        android:label="@string/roomkit_payment_qr">
 
         <argument
             android:name="invoiceId"
@@ -258,8 +258,8 @@
     <!-- Record Payment Bottom Sheet -->
     <dialog
         android:id="@+id/recordPaymentBottomSheet"
-        android:name="com.example.roomkit.Date.Ui.Billing.RecordPaymentBottomSheet"
-        android:label="Record Payment">
+        android:name="com.example.roomkit.ui.billing.RecordPaymentBottomSheet"
+        android:label="@string/roomkit_record_payment">
 
         <argument
             android:name="invoiceId"
@@ -269,8 +269,8 @@
     <!-- Billing Fragment -->
     <fragment
         android:id="@+id/billingFragment"
-        android:name="com.example.roomkit.Date.Ui.Billing.BillingFragment"
-        android:label="Billing"
+        android:name="com.example.roomkit.ui.billing.BillingFragment"
+        android:label="@string/rb_title"
         tools:layout="@layout/fragment_billing">
 
         <action
@@ -280,8 +280,8 @@
     <!-- Payments Fragment -->
     <fragment
         android:id="@+id/paymentsFragment"
-        android:name="com.example.roomkit.Date.Ui.Payment.PaymentsFragment"
-        android:label="Payments"
+        android:name="com.example.roomkit.ui.payments.PaymentsFragment"
+        android:label="@string/roomkit_payments"
         tools:layout="@layout/fragment_payments">
 
         <action
@@ -296,47 +296,47 @@
 
     <fragment
         android:id="@+id/replacementInvoiceFragment"
-        android:name="com.example.roomkit.Date.Ui.Billing.ReplacementInvoiceFragment"
-        android:label="Replacement invoice">
+        android:name="com.example.roomkit.ui.billing.ReplacementInvoiceFragment"
+        android:label="@string/replacement_title">
         <argument android:name="originalInvoiceId" app:argType="long" android:defaultValue="0L" />
         <argument android:name="draftInvoiceId" app:argType="long" android:defaultValue="0L" />
     </fragment>
 
     <fragment
         android:id="@+id/moveOutFragment"
-        android:name="com.example.roomkit.Date.Ui.MoveOut.MoveOutFragment"
-        android:label="Move-Out"
+        android:name="com.example.roomkit.ui.moveout.MoveOutFragment"
+        android:label="@string/roomkit_move_out"
         tools:layout="@layout/fragment_move_out">
         <argument android:name="tenancyId" app:argType="long" />
     </fragment>
     <fragment
         android:id="@+id/remindersFragment"
-        android:name="com.example.roomkit.Date.Ui.Reminders.RemindersFragment"
-        android:label="Reminders"
+        android:name="com.example.roomkit.ui.reminders.RemindersFragment"
+        android:label="@string/rr_title"
         tools:layout="@layout/fragment_reminder">
         <action
             android:id="@+id/action_remindersFragment_to_invoiceDetailFragment"
             app:destination="@id/invoiceDetailFragment" />
     </fragment>
 
-    <fragment android:id="@+id/roomkitSettingsFragment" android:name="com.example.roomkit.Date.Settings.SettingsFragment" android:label="Settings" tools:layout="@layout/fragment_setting" />
+    <fragment android:id="@+id/roomkitSettingsFragment" android:name="com.example.roomkit.ui.settings.SettingsFragment" android:label="@string/rks_title" tools:layout="@layout/fragment_setting" />
 
-    <fragment android:id="@+id/roomkitBillingDefaultsFragment" android:name="com.example.roomkit.Date.Settings.BillingDefaultsFragment" android:label="Billing defaults" tools:layout="@layout/fragment_billing_defaults" />
-    <fragment android:id="@+id/foundationToolsFragment" android:name="com.example.roomkit.Date.Foundation.FoundationToolsFragment" android:label="Billing and backups" tools:layout="@layout/fragment_foundation_tools">
+    <fragment android:id="@+id/roomkitBillingDefaultsFragment" android:name="com.example.roomkit.ui.settings.BillingDefaultsFragment" android:label="@string/rks2_defaults" tools:layout="@layout/fragment_billing_defaults" />
+    <fragment android:id="@+id/foundationToolsFragment" android:name="com.example.roomkit.ui.settings.tools.FoundationToolsFragment" android:label="@string/roomkit_billing_and_backups" tools:layout="@layout/fragment_foundation_tools">
         <argument android:name="section" app:argType="string" android:defaultValue="ALL" />
     </fragment>
     <fragment
         android:id="@+id/roomkitReportsFragment"
-        android:name="com.example.roomkit.Date.Reports.ReportsFragment"
-        android:label="Reports"
+        android:name="com.example.roomkit.ui.reports.ReportsFragment"
+        android:label="@string/rpt_title"
         tools:layout="@layout/fragment_reports" />
 
     <fragment android:id="@+id/editTenantFragment"
-        android:name="com.example.roomkit.Date.Ui.Tenant.EditTenantFragment"
+        android:name="com.example.roomkit.ui.tenants.EditTenantFragment"
         android:label="@string/qa_edit_tenant">
         <argument android:name="tenantId" app:argType="long" />
     </fragment>
     <fragment android:id="@+id/paymentSetupFragment"
-        android:name="com.example.roomkit.Date.Payment.PaymentSetupFragment"
-        android:label="Payment setup" tools:layout="@layout/fragment_payment_setup" />
+        android:name="com.example.roomkit.ui.payments.setup.PaymentSetupFragment"
+        android:label="@string/roomkit_payment_setup" tools:layout="@layout/fragment_payment_setup" />
 </navigation>

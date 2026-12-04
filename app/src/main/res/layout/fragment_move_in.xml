@@ -12,21 +12,21 @@
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/roomkit_surface"
-        android:paddingStart="20dp"
-        android:paddingTop="16dp"
-        android:paddingEnd="20dp"
-        android:paddingBottom="14dp">
+        android:background="@color/roomkit_white"
+        android:paddingStart="@dimen/roomkit_size_20"
+        android:paddingTop="@dimen/roomkit_size_16"
+        android:paddingEnd="@dimen/roomkit_size_20"
+        android:paddingBottom="@dimen/roomkit_button_radius_compact">
 
         <ImageView
             android:id="@+id/btnBackMoveIn"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
+            android:layout_width="@dimen/roomkit_size_44"
+            android:layout_height="@dimen/roomkit_size_44"
             android:layout_alignParentStart="true"
             android:layout_centerVertical="true"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Back"
-            android:padding="10dp"
+            android:contentDescription="@string/roomkit_back"
+            android:padding="@dimen/roomkit_size_10"
             android:src="@drawable/ic_arrow_back"
             app:tint="@color/roomkit_primary" />
 
@@ -34,7 +34,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
-            android:layout_marginStart="8dp"
+            android:layout_marginStart="@dimen/roomkit_size_8"
             android:layout_toEndOf="@id/btnBackMoveIn"
             android:gravity="start|center_vertical"
             android:orientation="vertical">
@@ -43,18 +43,18 @@
                 style="@style/TextAppearance.RoomKit.ScreenTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Move in tenant"
+                android:text="@string/roomkit_move_in_tenant"
                 android:textColor="@color/roomkit_text_primary"
-                android:textSize="24sp" />
+                android:textSize="@dimen/roomkit_text_24" />
 
             <TextView
                 style="@style/TextAppearance.RoomKit.Caption"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:text="Choose a room and review the rental terms"
+                android:layout_marginTop="@dimen/roomkit_stroke_width_focused"
+                android:text="@string/roomkit_move_in_subtitle"
                 android:textColor="@color/roomkit_text_secondary"
-                android:textSize="12sp" />
+                android:textSize="@dimen/roomkit_text_12" />
         </LinearLayout>
     </RelativeLayout>
 
@@ -62,7 +62,7 @@
     <androidx.core.widget.NestedScrollView
         android:id="@+id/scrollMoveIn"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
+        android:layout_height="@dimen/roomkit_size_0"
         android:layout_weight="1"
         android:clipToPadding="false"
         android:fillViewport="true"
@@ -72,30 +72,30 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingStart="20dp"
-            android:paddingTop="18dp"
-            android:paddingEnd="20dp"
-            android:paddingBottom="24dp">
+            android:paddingStart="@dimen/roomkit_size_20"
+            android:paddingTop="@dimen/roomkit_card_radius_medium"
+            android:paddingEnd="@dimen/roomkit_size_20"
+            android:paddingBottom="@dimen/roomkit_size_24">
 
             <!-- Error Banner -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardError"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
+                android:layout_marginBottom="@dimen/roomkit_size_16"
                 android:visibility="gone"
                 app:cardBackgroundColor="@color/roomkit_error_bg"
-                app:cardCornerRadius="14dp"
-                app:cardElevation="0dp">
+                app:cardCornerRadius="@dimen/roomkit_button_radius_compact"
+                app:cardElevation="@dimen/roomkit_size_0">
 
                 <TextView
                     android:id="@+id/tvErrorMessage"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:accessibilityLiveRegion="polite"
-                    android:padding="14dp"
+                    android:padding="@dimen/roomkit_button_radius_compact"
                     android:textColor="@color/roomkit_error_dark"
-                    android:textSize="13sp"
+                    android:textSize="@dimen/roomkit_text_13"
                     tools:text="Please complete all required fields." />
             </com.google.android.material.card.MaterialCardView>
 
@@ -104,29 +104,29 @@
                 style="@style/TextAppearance.RoomKit.CardLabel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="2dp"
-                android:layout_marginBottom="8dp"
+                android:layout_marginStart="@dimen/roomkit_stroke_width_focused"
+                android:layout_marginBottom="@dimen/roomkit_size_8"
                 android:letterSpacing="0"
-                android:text="01  Tenant and room"
+                android:text="@string/roomkit_move_in_section_tenant_room"
                 android:textAllCaps="false"
                 android:textColor="@color/roomkit_text_primary"
-                android:textSize="14sp"
+                android:textSize="@dimen/roomkit_text_14"
                 android:textStyle="bold" />
 
             <com.google.android.material.card.MaterialCardView
                 style="@style/Widget.RoomKit.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="0dp"
+                app:cardCornerRadius="@dimen/roomkit_size_20"
+                app:cardElevation="@dimen/roomkit_size_0"
                 app:strokeColor="@color/roomkit_border"
-                app:strokeWidth="1dp">
+                app:strokeWidth="@dimen/roomkit_stroke_width">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="18dp">
+                    android:padding="@dimen/roomkit_card_radius_medium">
 
                     <!-- Tenant Field -->
                     <com.google.android.material.textfield.TextInputLayout
@@ -134,16 +134,16 @@
                         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="Tenant"
-                        app:boxBackgroundColor="@color/roomkit_surface"
-                        app:boxCornerRadiusBottomEnd="14dp"
-                        app:boxCornerRadiusBottomStart="14dp"
-                        app:boxCornerRadiusTopEnd="14dp"
-                        app:boxCornerRadiusTopStart="14dp"
+                        android:hint="@string/roomkit_tenant_label"
+                        app:boxBackgroundColor="@color/roomkit_white"
+                        app:boxCornerRadiusBottomEnd="@dimen/roomkit_button_radius_compact"
+                        app:boxCornerRadiusBottomStart="@dimen/roomkit_button_radius_compact"
+                        app:boxCornerRadiusTopEnd="@dimen/roomkit_button_radius_compact"
+                        app:boxCornerRadiusTopStart="@dimen/roomkit_button_radius_compact"
                         app:boxStrokeColor="@color/roomkit_primary"
-                        app:boxStrokeWidth="1dp"
-                        app:boxStrokeWidthFocused="2dp"
-                        app:endIconContentDescription="Choose an available tenant"
+                        app:boxStrokeWidth="@dimen/roomkit_stroke_width"
+                        app:boxStrokeWidthFocused="@dimen/roomkit_stroke_width_focused"
+                        app:endIconContentDescription="@string/roomkit_choose_an_available_tenant"
                         app:endIconDrawable="@drawable/mtrl_dropdown_arrow"
                         app:endIconMode="custom"
                         app:hintTextColor="@color/roomkit_text_secondary">
@@ -157,12 +157,12 @@
                             android:focusable="false"
                             android:inputType="none"
                             android:maxLines="2"
-                            android:minHeight="58dp"
-                            android:paddingStart="16dp"
-                            android:paddingEnd="16dp"
+                            android:minHeight="@dimen/roomkit_size_58"
+                            android:paddingStart="@dimen/roomkit_size_16"
+                            android:paddingEnd="@dimen/roomkit_size_16"
                             android:singleLine="false"
                             android:textColor="@color/roomkit_text_primary"
-                            android:textSize="15sp" />
+                            android:textSize="@dimen/roomkit_text_15" />
                     </com.google.android.material.textfield.TextInputLayout>
 
                     <!-- Property Dropdown -->
@@ -171,16 +171,16 @@
                         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:hint="Property"
-                        app:boxBackgroundColor="@color/roomkit_surface"
-                        app:boxCornerRadiusBottomEnd="14dp"
-                        app:boxCornerRadiusBottomStart="14dp"
-                        app:boxCornerRadiusTopEnd="14dp"
-                        app:boxCornerRadiusTopStart="14dp"
+                        android:layout_marginTop="@dimen/roomkit_size_12"
+                        android:hint="@string/rp_title"
+                        app:boxBackgroundColor="@color/roomkit_white"
+                        app:boxCornerRadiusBottomEnd="@dimen/roomkit_button_radius_compact"
+                        app:boxCornerRadiusBottomStart="@dimen/roomkit_button_radius_compact"
+                        app:boxCornerRadiusTopEnd="@dimen/roomkit_button_radius_compact"
+                        app:boxCornerRadiusTopStart="@dimen/roomkit_button_radius_compact"
                         app:boxStrokeColor="@color/roomkit_primary"
-                        app:boxStrokeWidth="1dp"
-                        app:boxStrokeWidthFocused="2dp"
+                        app:boxStrokeWidth="@dimen/roomkit_stroke_width"
+                        app:boxStrokeWidthFocused="@dimen/roomkit_stroke_width_focused"
                         app:hintTextColor="@color/roomkit_text_secondary">
 
                         <com.google.android.material.textfield.MaterialAutoCompleteTextView
@@ -189,12 +189,12 @@
                             android:layout_height="wrap_content"
                             android:inputType="none"
                             android:maxLines="2"
-                            android:minHeight="58dp"
-                            android:paddingStart="16dp"
-                            android:paddingEnd="16dp"
+                            android:minHeight="@dimen/roomkit_size_58"
+                            android:paddingStart="@dimen/roomkit_size_16"
+                            android:paddingEnd="@dimen/roomkit_size_16"
                             android:singleLine="false"
                             android:textColor="@color/roomkit_text_primary"
-                            android:textSize="15sp" />
+                            android:textSize="@dimen/roomkit_text_15" />
                     </com.google.android.material.textfield.TextInputLayout>
 
                     <!-- Room Dropdown -->
@@ -203,16 +203,16 @@
                         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:hint="Vacant room"
-                        app:boxBackgroundColor="@color/roomkit_surface"
-                        app:boxCornerRadiusBottomEnd="14dp"
-                        app:boxCornerRadiusBottomStart="14dp"
-                        app:boxCornerRadiusTopEnd="14dp"
-                        app:boxCornerRadiusTopStart="14dp"
+                        android:layout_marginTop="@dimen/roomkit_size_12"
+                        android:hint="@string/roomkit_vacant_room"
+                        app:boxBackgroundColor="@color/roomkit_white"
+                        app:boxCornerRadiusBottomEnd="@dimen/roomkit_button_radius_compact"
+                        app:boxCornerRadiusBottomStart="@dimen/roomkit_button_radius_compact"
+                        app:boxCornerRadiusTopEnd="@dimen/roomkit_button_radius_compact"
+                        app:boxCornerRadiusTopStart="@dimen/roomkit_button_radius_compact"
                         app:boxStrokeColor="@color/roomkit_primary"
-                        app:boxStrokeWidth="1dp"
-                        app:boxStrokeWidthFocused="2dp"
+                        app:boxStrokeWidth="@dimen/roomkit_stroke_width"
+                        app:boxStrokeWidthFocused="@dimen/roomkit_stroke_width_focused"
                         app:hintTextColor="@color/roomkit_text_secondary">
 
                         <com.google.android.material.textfield.MaterialAutoCompleteTextView
@@ -221,12 +221,12 @@
                             android:layout_height="wrap_content"
                             android:inputType="none"
                             android:maxLines="2"
-                            android:minHeight="58dp"
-                            android:paddingStart="16dp"
-                            android:paddingEnd="16dp"
+                            android:minHeight="@dimen/roomkit_size_58"
+                            android:paddingStart="@dimen/roomkit_size_16"
+                            android:paddingEnd="@dimen/roomkit_size_16"
                             android:singleLine="false"
                             android:textColor="@color/roomkit_text_primary"
-                            android:textSize="15sp" />
+                            android:textSize="@dimen/roomkit_text_15" />
                     </com.google.android.material.textfield.TextInputLayout>
 
                     <!-- Move-In Date Field -->
@@ -235,19 +235,19 @@
                         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:hint="Move-In Date"
-                        app:boxBackgroundColor="@color/roomkit_surface"
-                        app:boxCornerRadiusBottomEnd="14dp"
-                        app:boxCornerRadiusBottomStart="14dp"
-                        app:boxCornerRadiusTopEnd="14dp"
-                        app:boxCornerRadiusTopStart="14dp"
+                        android:layout_marginTop="@dimen/roomkit_size_12"
+                        android:hint="@string/roomkit_move_in_date"
+                        app:boxBackgroundColor="@color/roomkit_white"
+                        app:boxCornerRadiusBottomEnd="@dimen/roomkit_button_radius_compact"
+                        app:boxCornerRadiusBottomStart="@dimen/roomkit_button_radius_compact"
+                        app:boxCornerRadiusTopEnd="@dimen/roomkit_button_radius_compact"
+                        app:boxCornerRadiusTopStart="@dimen/roomkit_button_radius_compact"
                         app:boxStrokeColor="@color/roomkit_primary"
-                        app:boxStrokeWidth="1dp"
-                        app:boxStrokeWidthFocused="2dp"
+                        app:boxStrokeWidth="@dimen/roomkit_stroke_width"
+                        app:boxStrokeWidthFocused="@dimen/roomkit_stroke_width_focused"
                         app:endIconDrawable="@drawable/ic_calender"
                         app:endIconMode="custom"
-                        app:helperText="The date this tenancy starts"
+                        app:helperText="@string/roomkit_move_in_date_hint"
                         app:hintTextColor="@color/roomkit_text_secondary">
 
                         <com.google.android.material.textfield.TextInputEditText
@@ -258,9 +258,9 @@
                             android:cursorVisible="false"
                             android:focusable="false"
                             android:inputType="none"
-                            android:minHeight="58dp"
+                            android:minHeight="@dimen/roomkit_size_58"
                             android:textColor="@color/roomkit_text_primary"
-                            android:textSize="15sp" />
+                            android:textSize="@dimen/roomkit_text_15" />
                     </com.google.android.material.textfield.TextInputLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -270,49 +270,49 @@
                 style="@style/TextAppearance.RoomKit.CardLabel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="2dp"
-                android:layout_marginTop="24dp"
-                android:layout_marginBottom="8dp"
+                android:layout_marginStart="@dimen/roomkit_stroke_width_focused"
+                android:layout_marginTop="@dimen/roomkit_size_24"
+                android:layout_marginBottom="@dimen/roomkit_size_8"
                 android:letterSpacing="0"
-                android:text="02  Rent and deposit"
+                android:text="@string/roomkit_move_in_section_rent_deposit"
                 android:textAllCaps="false"
                 android:textColor="@color/roomkit_text_primary"
-                android:textSize="14sp"
+                android:textSize="@dimen/roomkit_text_14"
                 android:textStyle="bold" />
 
             <com.google.android.material.card.MaterialCardView
                 style="@style/Widget.RoomKit.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="0dp"
+                app:cardCornerRadius="@dimen/roomkit_size_20"
+                app:cardElevation="@dimen/roomkit_size_0"
                 app:strokeColor="@color/roomkit_border"
-                app:strokeWidth="1dp">
+                app:strokeWidth="@dimen/roomkit_stroke_width">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:baselineAligned="false"
                     android:orientation="vertical"
-                    android:padding="18dp">
+                    android:padding="@dimen/roomkit_card_radius_medium">
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/tilMonthlyRent"
                         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="Monthly Rent"
-                        app:boxBackgroundColor="@color/roomkit_surface"
-                        app:boxCornerRadiusBottomEnd="14dp"
-                        app:boxCornerRadiusBottomStart="14dp"
-                        app:boxCornerRadiusTopEnd="14dp"
-                        app:boxCornerRadiusTopStart="14dp"
+                        android:hint="@string/roomkit_monthly_rent"
+                        app:boxBackgroundColor="@color/roomkit_white"
+                        app:boxCornerRadiusBottomEnd="@dimen/roomkit_button_radius_compact"
+                        app:boxCornerRadiusBottomStart="@dimen/roomkit_button_radius_compact"
+                        app:boxCornerRadiusTopEnd="@dimen/roomkit_button_radius_compact"
+                        app:boxCornerRadiusTopStart="@dimen/roomkit_button_radius_compact"
                         app:boxStrokeColor="@color/roomkit_primary"
-                        app:boxStrokeWidth="1dp"
-                        app:boxStrokeWidthFocused="2dp"
-                        app:helperText="Whole Cambodian riel per month"
+                        app:boxStrokeWidth="@dimen/roomkit_stroke_width"
+                        app:boxStrokeWidthFocused="@dimen/roomkit_stroke_width_focused"
+                        app:helperText="@string/roomkit_monthly_rent_khr_hint"
                         app:hintTextColor="@color/roomkit_text_secondary"
-                        app:prefixText="៛ ">
+                        app:prefixText="@string/roomkit_currency_khr_prefix">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etMonthlyRent"
@@ -320,9 +320,9 @@
                             android:layout_height="wrap_content"
                             android:inputType="number"
                             android:maxLines="1"
-                            android:minHeight="58dp"
+                            android:minHeight="@dimen/roomkit_size_58"
                             android:textColor="@color/roomkit_text_primary"
-                            android:textSize="15sp" />
+                            android:textSize="@dimen/roomkit_text_15" />
                     </com.google.android.material.textfield.TextInputLayout>
 
                     <com.google.android.material.textfield.TextInputLayout
@@ -330,19 +330,19 @@
                         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp"
-                        android:hint="Deposit"
-                        app:boxBackgroundColor="@color/roomkit_surface"
-                        app:boxCornerRadiusBottomEnd="14dp"
-                        app:boxCornerRadiusBottomStart="14dp"
-                        app:boxCornerRadiusTopEnd="14dp"
-                        app:boxCornerRadiusTopStart="14dp"
+                        android:layout_marginTop="@dimen/roomkit_button_radius_compact"
+                        android:hint="@string/roomkit_label_deposit"
+                        app:boxBackgroundColor="@color/roomkit_white"
+                        app:boxCornerRadiusBottomEnd="@dimen/roomkit_button_radius_compact"
+                        app:boxCornerRadiusBottomStart="@dimen/roomkit_button_radius_compact"
+                        app:boxCornerRadiusTopEnd="@dimen/roomkit_button_radius_compact"
+                        app:boxCornerRadiusTopStart="@dimen/roomkit_button_radius_compact"
                         app:boxStrokeColor="@color/roomkit_primary"
-                        app:boxStrokeWidth="1dp"
-                        app:boxStrokeWidthFocused="2dp"
-                        app:helperText="Enter 0 if no deposit is held"
+                        app:boxStrokeWidth="@dimen/roomkit_stroke_width"
+                        app:boxStrokeWidthFocused="@dimen/roomkit_stroke_width_focused"
+                        app:helperText="@string/roomkit_zero_deposit_hint"
                         app:hintTextColor="@color/roomkit_text_secondary"
-                        app:prefixText="៛ ">
+                        app:prefixText="@string/roomkit_currency_khr_prefix">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etDeposit"
@@ -350,9 +350,9 @@
                             android:layout_height="wrap_content"
                             android:inputType="number"
                             android:maxLines="1"
-                            android:minHeight="58dp"
+                            android:minHeight="@dimen/roomkit_size_58"
                             android:textColor="@color/roomkit_text_primary"
-                            android:textSize="15sp" />
+                            android:textSize="@dimen/roomkit_text_15" />
                     </com.google.android.material.textfield.TextInputLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -362,50 +362,50 @@
                 style="@style/TextAppearance.RoomKit.CardLabel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="2dp"
-                android:layout_marginTop="24dp"
-                android:layout_marginBottom="8dp"
+                android:layout_marginStart="@dimen/roomkit_stroke_width_focused"
+                android:layout_marginTop="@dimen/roomkit_size_24"
+                android:layout_marginBottom="@dimen/roomkit_size_8"
                 android:letterSpacing="0"
-                android:text="03  Billing schedule"
+                android:text="@string/roomkit_move_in_section_billing"
                 android:textAllCaps="false"
                 android:textColor="@color/roomkit_text_primary"
-                android:textSize="14sp"
+                android:textSize="@dimen/roomkit_text_14"
                 android:textStyle="bold" />
 
             <com.google.android.material.card.MaterialCardView
                 style="@style/Widget.RoomKit.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="0dp"
+                app:cardCornerRadius="@dimen/roomkit_size_20"
+                app:cardElevation="@dimen/roomkit_size_0"
                 app:strokeColor="@color/roomkit_border"
-                app:strokeWidth="1dp">
+                app:strokeWidth="@dimen/roomkit_stroke_width">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:baselineAligned="false"
                     android:orientation="horizontal"
-                    android:padding="18dp"
+                    android:padding="@dimen/roomkit_card_radius_medium"
                     android:weightSum="2">
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/tilBillingDay"
                         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/roomkit_size_0"
                         android:layout_height="wrap_content"
-                        android:layout_marginEnd="6dp"
+                        android:layout_marginEnd="@dimen/roomkit_size_6"
                         android:layout_weight="1"
-                        android:hint="Billing Day"
-                        app:boxBackgroundColor="@color/roomkit_surface"
-                        app:boxCornerRadiusBottomEnd="14dp"
-                        app:boxCornerRadiusBottomStart="14dp"
-                        app:boxCornerRadiusTopEnd="14dp"
-                        app:boxCornerRadiusTopStart="14dp"
+                        android:hint="@string/roomkit_billing_day"
+                        app:boxBackgroundColor="@color/roomkit_white"
+                        app:boxCornerRadiusBottomEnd="@dimen/roomkit_button_radius_compact"
+                        app:boxCornerRadiusBottomStart="@dimen/roomkit_button_radius_compact"
+                        app:boxCornerRadiusTopEnd="@dimen/roomkit_button_radius_compact"
+                        app:boxCornerRadiusTopStart="@dimen/roomkit_button_radius_compact"
                         app:boxStrokeColor="@color/roomkit_primary"
-                        app:boxStrokeWidth="1dp"
-                        app:boxStrokeWidthFocused="2dp"
-                        app:helperText="Billing cycle starts on day 1–31"
+                        app:boxStrokeWidth="@dimen/roomkit_stroke_width"
+                        app:boxStrokeWidthFocused="@dimen/roomkit_stroke_width_focused"
+                        app:helperText="@string/roomkit_billing_day_hint"
                         app:hintTextColor="@color/roomkit_text_secondary">
 
                         <com.google.android.material.textfield.TextInputEditText
@@ -415,28 +415,28 @@
                             android:inputType="number"
                             android:maxLength="2"
                             android:maxLines="1"
-                            android:minHeight="58dp"
+                            android:minHeight="@dimen/roomkit_size_58"
                             android:textColor="@color/roomkit_text_primary"
-                            android:textSize="15sp" />
+                            android:textSize="@dimen/roomkit_text_15" />
                     </com.google.android.material.textfield.TextInputLayout>
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/tilDueDay"
                         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                        android:layout_width="0dp"
+                        android:layout_width="@dimen/roomkit_size_0"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="6dp"
+                        android:layout_marginStart="@dimen/roomkit_size_6"
                         android:layout_weight="1"
-                        android:hint="Due Day"
-                        app:boxBackgroundColor="@color/roomkit_surface"
-                        app:boxCornerRadiusBottomEnd="14dp"
-                        app:boxCornerRadiusBottomStart="14dp"
-                        app:boxCornerRadiusTopEnd="14dp"
-                        app:boxCornerRadiusTopStart="14dp"
+                        android:hint="@string/roomkit_due_day"
+                        app:boxBackgroundColor="@color/roomkit_white"
+                        app:boxCornerRadiusBottomEnd="@dimen/roomkit_button_radius_compact"
+                        app:boxCornerRadiusBottomStart="@dimen/roomkit_button_radius_compact"
+                        app:boxCornerRadiusTopEnd="@dimen/roomkit_button_radius_compact"
+                        app:boxCornerRadiusTopStart="@dimen/roomkit_button_radius_compact"
                         app:boxStrokeColor="@color/roomkit_primary"
-                        app:boxStrokeWidth="1dp"
-                        app:boxStrokeWidthFocused="2dp"
-                        app:helperText="Payment due: day 1–28"
+                        app:boxStrokeWidth="@dimen/roomkit_stroke_width"
+                        app:boxStrokeWidthFocused="@dimen/roomkit_stroke_width_focused"
+                        app:helperText="@string/roomkit_due_day_hint"
                         app:hintTextColor="@color/roomkit_text_secondary">
 
                         <com.google.android.material.textfield.TextInputEditText
@@ -446,9 +446,9 @@
                             android:inputType="number"
                             android:maxLength="2"
                             android:maxLines="1"
-                            android:minHeight="58dp"
+                            android:minHeight="@dimen/roomkit_size_58"
                             android:textColor="@color/roomkit_text_primary"
-                            android:textSize="15sp" />
+                            android:textSize="@dimen/roomkit_text_15" />
                     </com.google.android.material.textfield.TextInputLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -458,47 +458,47 @@
                 style="@style/TextAppearance.RoomKit.CardLabel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="2dp"
-                android:layout_marginTop="24dp"
-                android:layout_marginBottom="8dp"
+                android:layout_marginStart="@dimen/roomkit_stroke_width_focused"
+                android:layout_marginTop="@dimen/roomkit_size_24"
+                android:layout_marginBottom="@dimen/roomkit_size_8"
                 android:letterSpacing="0"
-                android:text="04  Utility rates"
+                android:text="@string/roomkit_move_in_section_utilities"
                 android:textAllCaps="false"
                 android:textColor="@color/roomkit_text_primary"
-                android:textSize="14sp"
+                android:textSize="@dimen/roomkit_text_14"
                 android:textStyle="bold" />
 
             <com.google.android.material.card.MaterialCardView
                 style="@style/Widget.RoomKit.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="0dp"
+                app:cardCornerRadius="@dimen/roomkit_size_20"
+                app:cardElevation="@dimen/roomkit_size_0"
                 app:strokeColor="@color/roomkit_border"
-                app:strokeWidth="1dp">
+                app:strokeWidth="@dimen/roomkit_stroke_width">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="18dp">
+                    android:padding="@dimen/roomkit_card_radius_medium">
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/tilElectricityRate"
                         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="Electricity Rate"
-                        app:boxBackgroundColor="@color/roomkit_surface"
-                        app:boxCornerRadiusBottomEnd="14dp"
-                        app:boxCornerRadiusBottomStart="14dp"
-                        app:boxCornerRadiusTopEnd="14dp"
-                        app:boxCornerRadiusTopStart="14dp"
+                        android:hint="@string/roomkit_electricity_rate"
+                        app:boxBackgroundColor="@color/roomkit_white"
+                        app:boxCornerRadiusBottomEnd="@dimen/roomkit_button_radius_compact"
+                        app:boxCornerRadiusBottomStart="@dimen/roomkit_button_radius_compact"
+                        app:boxCornerRadiusTopEnd="@dimen/roomkit_button_radius_compact"
+                        app:boxCornerRadiusTopStart="@dimen/roomkit_button_radius_compact"
                         app:boxStrokeColor="@color/roomkit_primary"
-                        app:boxStrokeWidth="1dp"
-                        app:boxStrokeWidthFocused="2dp"
+                        app:boxStrokeWidth="@dimen/roomkit_stroke_width"
+                        app:boxStrokeWidthFocused="@dimen/roomkit_stroke_width_focused"
                         app:hintTextColor="@color/roomkit_text_secondary"
-                        app:suffixText="៛ / kWh">
+                        app:suffixText="@string/roomkit_rate_khr_per_kwh">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etElectricityRate"
@@ -506,56 +506,56 @@
                             android:layout_height="wrap_content"
                             android:inputType="number"
                             android:maxLines="1"
-                            android:minHeight="58dp"
+                            android:minHeight="@dimen/roomkit_size_58"
                             android:textColor="@color/roomkit_text_primary"
-                            android:textSize="15sp" />
+                            android:textSize="@dimen/roomkit_text_15" />
                     </com.google.android.material.textfield.TextInputLayout>
 
                     <TextView
                         style="@style/TextAppearance.RoomKit.Caption"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="18dp"
-                        android:text="Water Billing Method"
+                        android:layout_marginTop="@dimen/roomkit_card_radius_medium"
+                        android:text="@string/roomkit_water_billing_method"
                         android:textColor="@color/roomkit_text_primary"
-                        android:textSize="14sp"
+                        android:textSize="@dimen/roomkit_text_14"
                         android:textStyle="bold" />
 
                     <RadioGroup
                         android:id="@+id/rgWaterMethod"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
+                        android:layout_marginTop="@dimen/roomkit_size_8"
                         android:orientation="horizontal"
                         android:weightSum="2">
 
                         <RadioButton
                             android:id="@+id/rbWaterFixed"
-                            android:layout_width="0dp"
-                            android:layout_height="52dp"
-                            android:layout_marginEnd="6dp"
+                            android:layout_width="@dimen/roomkit_size_0"
+                            android:layout_height="@dimen/roomkit_action_height"
+                            android:layout_marginEnd="@dimen/roomkit_size_6"
                             android:layout_weight="1"
                             android:checked="true"
                             android:gravity="center_vertical"
-                            android:paddingStart="10dp"
-                            android:paddingEnd="8dp"
-                            android:text="Fixed monthly"
+                            android:paddingStart="@dimen/roomkit_size_10"
+                            android:paddingEnd="@dimen/roomkit_size_8"
+                            android:text="@string/roomkit_fixed_monthly"
                             android:textColor="@color/roomkit_text_primary"
-                            android:textSize="13sp"
+                            android:textSize="@dimen/roomkit_text_13"
                             app:buttonTint="@color/roomkit_primary" />
 
                         <RadioButton
                             android:id="@+id/rbWaterMetered"
-                            android:layout_width="0dp"
-                            android:layout_height="52dp"
-                            android:layout_marginStart="6dp"
+                            android:layout_width="@dimen/roomkit_size_0"
+                            android:layout_height="@dimen/roomkit_action_height"
+                            android:layout_marginStart="@dimen/roomkit_size_6"
                             android:layout_weight="1"
                             android:gravity="center_vertical"
-                            android:paddingStart="10dp"
-                            android:paddingEnd="8dp"
-                            android:text="Metered (m³)"
+                            android:paddingStart="@dimen/roomkit_size_10"
+                            android:paddingEnd="@dimen/roomkit_size_8"
+                            android:text="@string/roomkit_metered_m3"
                             android:textColor="@color/roomkit_text_primary"
-                            android:textSize="13sp"
+                            android:textSize="@dimen/roomkit_text_13"
                             app:buttonTint="@color/roomkit_primary" />
                     </RadioGroup>
 
@@ -564,18 +564,18 @@
                         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:hint="Water Fee"
-                        app:boxBackgroundColor="@color/roomkit_surface"
-                        app:boxCornerRadiusBottomEnd="14dp"
-                        app:boxCornerRadiusBottomStart="14dp"
-                        app:boxCornerRadiusTopEnd="14dp"
-                        app:boxCornerRadiusTopStart="14dp"
+                        android:layout_marginTop="@dimen/roomkit_size_12"
+                        android:hint="@string/roomkit_water_fee"
+                        app:boxBackgroundColor="@color/roomkit_white"
+                        app:boxCornerRadiusBottomEnd="@dimen/roomkit_button_radius_compact"
+                        app:boxCornerRadiusBottomStart="@dimen/roomkit_button_radius_compact"
+                        app:boxCornerRadiusTopEnd="@dimen/roomkit_button_radius_compact"
+                        app:boxCornerRadiusTopStart="@dimen/roomkit_button_radius_compact"
                         app:boxStrokeColor="@color/roomkit_primary"
-                        app:boxStrokeWidth="1dp"
-                        app:boxStrokeWidthFocused="2dp"
+                        app:boxStrokeWidth="@dimen/roomkit_stroke_width"
+                        app:boxStrokeWidthFocused="@dimen/roomkit_stroke_width_focused"
                         app:hintTextColor="@color/roomkit_text_secondary"
-                        app:suffixText="៛ / month">
+                        app:suffixText="@string/ar_rent_suffix">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etWaterFee"
@@ -583,9 +583,9 @@
                             android:layout_height="wrap_content"
                             android:inputType="number"
                             android:maxLines="1"
-                            android:minHeight="58dp"
+                            android:minHeight="@dimen/roomkit_size_58"
                             android:textColor="@color/roomkit_text_primary"
-                            android:textSize="15sp" />
+                            android:textSize="@dimen/roomkit_text_15" />
                     </com.google.android.material.textfield.TextInputLayout>
 
                     <com.google.android.material.textfield.TextInputLayout
@@ -593,19 +593,19 @@
                         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:hint="Water Rate"
+                        android:layout_marginTop="@dimen/roomkit_size_12"
+                        android:hint="@string/roomkit_water_rate"
                         android:visibility="gone"
-                        app:boxBackgroundColor="@color/roomkit_surface"
-                        app:boxCornerRadiusBottomEnd="14dp"
-                        app:boxCornerRadiusBottomStart="14dp"
-                        app:boxCornerRadiusTopEnd="14dp"
-                        app:boxCornerRadiusTopStart="14dp"
+                        app:boxBackgroundColor="@color/roomkit_white"
+                        app:boxCornerRadiusBottomEnd="@dimen/roomkit_button_radius_compact"
+                        app:boxCornerRadiusBottomStart="@dimen/roomkit_button_radius_compact"
+                        app:boxCornerRadiusTopEnd="@dimen/roomkit_button_radius_compact"
+                        app:boxCornerRadiusTopStart="@dimen/roomkit_button_radius_compact"
                         app:boxStrokeColor="@color/roomkit_primary"
-                        app:boxStrokeWidth="1dp"
-                        app:boxStrokeWidthFocused="2dp"
+                        app:boxStrokeWidth="@dimen/roomkit_stroke_width"
+                        app:boxStrokeWidthFocused="@dimen/roomkit_stroke_width_focused"
                         app:hintTextColor="@color/roomkit_text_secondary"
-                        app:suffixText="៛ / m³">
+                        app:suffixText="@string/roomkit_rate_khr_per_m3">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etWaterRate"
@@ -613,9 +613,9 @@
                             android:layout_height="wrap_content"
                             android:inputType="number"
                             android:maxLines="1"
-                            android:minHeight="58dp"
+                            android:minHeight="@dimen/roomkit_size_58"
                             android:textColor="@color/roomkit_text_primary"
-                            android:textSize="15sp" />
+                            android:textSize="@dimen/roomkit_text_15" />
                     </com.google.android.material.textfield.TextInputLayout>
 
                     <com.google.android.material.textfield.TextInputLayout
@@ -623,18 +623,18 @@
                         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:hint="Rubbish / Waste Fee"
-                        app:boxBackgroundColor="@color/roomkit_surface"
-                        app:boxCornerRadiusBottomEnd="14dp"
-                        app:boxCornerRadiusBottomStart="14dp"
-                        app:boxCornerRadiusTopEnd="14dp"
-                        app:boxCornerRadiusTopStart="14dp"
+                        android:layout_marginTop="@dimen/roomkit_size_12"
+                        android:hint="@string/roomkit_rubbish_waste_fee"
+                        app:boxBackgroundColor="@color/roomkit_white"
+                        app:boxCornerRadiusBottomEnd="@dimen/roomkit_button_radius_compact"
+                        app:boxCornerRadiusBottomStart="@dimen/roomkit_button_radius_compact"
+                        app:boxCornerRadiusTopEnd="@dimen/roomkit_button_radius_compact"
+                        app:boxCornerRadiusTopStart="@dimen/roomkit_button_radius_compact"
                         app:boxStrokeColor="@color/roomkit_primary"
-                        app:boxStrokeWidth="1dp"
-                        app:boxStrokeWidthFocused="2dp"
+                        app:boxStrokeWidth="@dimen/roomkit_stroke_width"
+                        app:boxStrokeWidthFocused="@dimen/roomkit_stroke_width_focused"
                         app:hintTextColor="@color/roomkit_text_secondary"
-                        app:suffixText="៛ / month">
+                        app:suffixText="@string/ar_rent_suffix">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etRubbishFee"
@@ -642,9 +642,9 @@
                             android:layout_height="wrap_content"
                             android:inputType="number"
                             android:maxLines="1"
-                            android:minHeight="58dp"
+                            android:minHeight="@dimen/roomkit_size_58"
                             android:textColor="@color/roomkit_text_primary"
-                            android:textSize="15sp" />
+                            android:textSize="@dimen/roomkit_text_15" />
                     </com.google.android.material.textfield.TextInputLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -654,57 +654,57 @@
                 style="@style/TextAppearance.RoomKit.CardLabel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="2dp"
-                android:layout_marginTop="24dp"
-                android:layout_marginBottom="8dp"
+                android:layout_marginStart="@dimen/roomkit_stroke_width_focused"
+                android:layout_marginTop="@dimen/roomkit_size_24"
+                android:layout_marginBottom="@dimen/roomkit_size_8"
                 android:letterSpacing="0"
-                android:text="05  Opening meter readings"
+                android:text="@string/roomkit_move_in_section_readings"
                 android:textAllCaps="false"
                 android:textColor="@color/roomkit_text_primary"
-                android:textSize="14sp"
+                android:textSize="@dimen/roomkit_text_14"
                 android:textStyle="bold" />
 
             <com.google.android.material.card.MaterialCardView
                 style="@style/Widget.RoomKit.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="0dp"
+                app:cardCornerRadius="@dimen/roomkit_size_20"
+                app:cardElevation="@dimen/roomkit_size_0"
                 app:strokeColor="@color/roomkit_border"
-                app:strokeWidth="1dp">
+                app:strokeWidth="@dimen/roomkit_stroke_width">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="18dp">
+                    android:padding="@dimen/roomkit_card_radius_medium">
 
                     <TextView
                         style="@style/TextAppearance.RoomKit.Caption"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginBottom="12dp"
-                        android:text="These are the starting readings for this tenancy."
+                        android:layout_marginBottom="@dimen/roomkit_size_12"
+                        android:text="@string/roomkit_opening_readings_hint"
                         android:textColor="@color/roomkit_text_muted"
-                        android:textSize="12sp" />
+                        android:textSize="@dimen/roomkit_text_12" />
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/tilInitialElectricity"
                         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="Initial Electricity Reading"
-                        app:boxBackgroundColor="@color/roomkit_surface"
-                        app:boxCornerRadiusBottomEnd="14dp"
-                        app:boxCornerRadiusBottomStart="14dp"
-                        app:boxCornerRadiusTopEnd="14dp"
-                        app:boxCornerRadiusTopStart="14dp"
+                        android:hint="@string/roomkit_initial_electricity_reading"
+                        app:boxBackgroundColor="@color/roomkit_white"
+                        app:boxCornerRadiusBottomEnd="@dimen/roomkit_button_radius_compact"
+                        app:boxCornerRadiusBottomStart="@dimen/roomkit_button_radius_compact"
+                        app:boxCornerRadiusTopEnd="@dimen/roomkit_button_radius_compact"
+                        app:boxCornerRadiusTopStart="@dimen/roomkit_button_radius_compact"
                         app:boxStrokeColor="@color/roomkit_primary"
-                        app:boxStrokeWidth="1dp"
-                        app:boxStrokeWidthFocused="2dp"
-                        app:helperText="Use the meter value at move-in"
+                        app:boxStrokeWidth="@dimen/roomkit_stroke_width"
+                        app:boxStrokeWidthFocused="@dimen/roomkit_stroke_width_focused"
+                        app:helperText="@string/roomkit_opening_meter_value_hint"
                         app:hintTextColor="@color/roomkit_text_secondary"
-                        app:suffixText="kWh">
+                        app:suffixText="@string/replacement_kwh">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etInitialElectricity"
@@ -712,9 +712,9 @@
                             android:layout_height="wrap_content"
                             android:inputType="number"
                             android:maxLines="1"
-                            android:minHeight="58dp"
+                            android:minHeight="@dimen/roomkit_size_58"
                             android:textColor="@color/roomkit_text_primary"
-                            android:textSize="15sp" />
+                            android:textSize="@dimen/roomkit_text_15" />
                     </com.google.android.material.textfield.TextInputLayout>
 
                     <com.google.android.material.textfield.TextInputLayout
@@ -722,19 +722,19 @@
                         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:hint="Initial Water Reading"
+                        android:layout_marginTop="@dimen/roomkit_size_12"
+                        android:hint="@string/roomkit_initial_water_reading"
                         android:visibility="gone"
-                        app:boxBackgroundColor="@color/roomkit_surface"
-                        app:boxCornerRadiusBottomEnd="14dp"
-                        app:boxCornerRadiusBottomStart="14dp"
-                        app:boxCornerRadiusTopEnd="14dp"
-                        app:boxCornerRadiusTopStart="14dp"
+                        app:boxBackgroundColor="@color/roomkit_white"
+                        app:boxCornerRadiusBottomEnd="@dimen/roomkit_button_radius_compact"
+                        app:boxCornerRadiusBottomStart="@dimen/roomkit_button_radius_compact"
+                        app:boxCornerRadiusTopEnd="@dimen/roomkit_button_radius_compact"
+                        app:boxCornerRadiusTopStart="@dimen/roomkit_button_radius_compact"
                         app:boxStrokeColor="@color/roomkit_primary"
-                        app:boxStrokeWidth="1dp"
-                        app:boxStrokeWidthFocused="2dp"
+                        app:boxStrokeWidth="@dimen/roomkit_stroke_width"
+                        app:boxStrokeWidthFocused="@dimen/roomkit_stroke_width_focused"
                         app:hintTextColor="@color/roomkit_text_secondary"
-                        app:suffixText="m³">
+                        app:suffixText="@string/replacement_m3">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etInitialWater"
@@ -742,9 +742,9 @@
                             android:layout_height="wrap_content"
                             android:inputType="number"
                             android:maxLines="1"
-                            android:minHeight="58dp"
+                            android:minHeight="@dimen/roomkit_size_58"
                             android:textColor="@color/roomkit_text_primary"
-                            android:textSize="15sp" />
+                            android:textSize="@dimen/roomkit_text_15" />
                     </com.google.android.material.textfield.TextInputLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -756,30 +756,30 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/roomkit_surface"
+        android:background="@color/roomkit_white"
         android:orientation="vertical"
-        android:paddingStart="20dp"
-        android:paddingTop="12dp"
-        android:paddingEnd="20dp"
-        android:paddingBottom="12dp">
+        android:paddingStart="@dimen/roomkit_size_20"
+        android:paddingTop="@dimen/roomkit_size_12"
+        android:paddingEnd="@dimen/roomkit_size_20"
+        android:paddingBottom="@dimen/roomkit_size_12">
 
         <View
             android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:layout_marginBottom="12dp"
+            android:layout_height="@dimen/roomkit_stroke_width"
+            android:layout_marginBottom="@dimen/roomkit_size_12"
             android:background="@color/roomkit_border" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnConfirmMoveIn"
             style="@style/Widget.RoomKit.PrimaryButton"
             android:layout_width="match_parent"
-            android:layout_height="58dp"
+            android:layout_height="@dimen/roomkit_size_58"
             android:letterSpacing="0"
-            android:text="Review move-in"
+            android:text="@string/move_in_review_title"
             android:textAllCaps="false"
-            android:textSize="16sp"
+            android:textSize="@dimen/roomkit_text_16"
             android:textStyle="bold"
-            app:cornerRadius="18dp" />
+            app:cornerRadius="@dimen/roomkit_card_radius_medium" />
     </LinearLayout>
 
 </LinearLayout>
