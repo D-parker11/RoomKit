@@ -222,8 +222,8 @@ class RecordPaymentBottomSheet : BottomSheetDialogFragment() {
 
     private fun setupAmountInput() {
         binding.etPaymentAmount.doAfterTextChanged {
-            binding.tilPaymentAmount.error = null
             updateBalancePreview()
+            updateControls()
         }
 
         binding.btnFullBalance.setOnClickListener {
@@ -276,30 +276,43 @@ class RecordPaymentBottomSheet : BottomSheetDialogFragment() {
 
         if (!loaded) {
             b.tvBalanceAfterPayment.text = ""
+            b.tilPaymentAmount.error = null
             return
         }
 
+        val input = b.etPaymentAmount.text?.toString().orEmpty()
         val amount = CurrencyFormatter.parseKhrInput(
-            b.etPaymentAmount.text?.toString().orEmpty()
+            input
         )
+        val amountError = paymentAmountError(amount)
+        b.tilPaymentAmount.error = amountError.takeIf { input.isNotBlank() }
+        b.tvBalanceAfterPayment.isVisible = amountError == null || input.isBlank()
 
         b.tvBalanceAfterPayment.text = when {
-            amount == null || amount <= 0L ->
-                "Enter the amount you received."
-
-            amount > remainingBalanceKhr ->
-                "Payment exceeds total outstanding through this invoice."
+            amountError != null ->
+                getString(R.string.payment_amount_prompt)
 
             amount == remainingBalanceKhr ->
                 "This payment will clear the balance through this invoice."
 
             else -> {
-                val balanceAfter = remainingBalanceKhr - amount
+                val balanceAfter = remainingBalanceKhr - requireNotNull(amount)
                 "Outstanding after payment: ${
                     CurrencyFormatter.formatKhr(balanceAfter)
                 }"
             }
         }
+    }
+
+    private fun paymentAmountError(amount: Long?): String? = when {
+        amount == null || amount <= 0L ->
+            getString(R.string.payment_amount_invalid)
+        amount > remainingBalanceKhr ->
+            getString(
+                R.string.payment_amount_exceeds_outstanding,
+                CurrencyFormatter.formatKhr(remainingBalanceKhr)
+            )
+        else -> null
     }
 
     private fun loadInvoiceDetails(prefillAmount: Boolean) {
@@ -416,23 +429,12 @@ class RecordPaymentBottomSheet : BottomSheetDialogFragment() {
             binding.etPaymentAmount.text?.toString().orEmpty()
         )
 
-        when {
-            amount == null || amount <= 0L -> {
-                binding.tilPaymentAmount.error =
-                    "Enter a valid payment amount."
-                binding.etPaymentAmount.requestFocus()
-                return
-            }
-
-            amount > remainingBalanceKhr -> {
-                binding.tilPaymentAmount.error =
-                    "Amount cannot exceed ${
-                        CurrencyFormatter.formatKhr(remainingBalanceKhr)
-                    }."
-                binding.etPaymentAmount.requestFocus()
-                return
-            }
+        paymentAmountError(amount)?.let { error ->
+            binding.tilPaymentAmount.error = error
+            binding.etPaymentAmount.requestFocus()
+            return
         }
+        requireNotNull(amount)
 
         binding.tilPaymentAmount.error = null
 
@@ -562,7 +564,10 @@ class RecordPaymentBottomSheet : BottomSheetDialogFragment() {
         b.etPaymentNote.isEnabled = editable
         b.btnFullBalance.isEnabled = editable
         b.btnAdditionalDetails.isEnabled = editable
-        b.btnSavePayment.isEnabled = editable
+        val amount = CurrencyFormatter.parseKhrInput(
+            b.etPaymentAmount.text?.toString().orEmpty()
+        )
+        b.btnSavePayment.isEnabled = editable && paymentAmountError(amount) == null
 
         b.btnSavePayment.text =
             if (state.saving) "Saving…" else "Save payment"

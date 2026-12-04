@@ -154,6 +154,9 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/roomkit_size_24"
             android:hint="@string/roomkit_amount_received"
+            app:errorEnabled="true"
+            app:errorTextColor="@color/roomkit_error"
+            app:boxStrokeErrorColor="@color/roomkit_error"
             app:suffixText="@string/replacement_khr"
             app:boxCornerRadiusTopStart="@dimen/roomkit_size_16"
             app:boxCornerRadiusTopEnd="@dimen/roomkit_size_16"
@@ -326,9 +329,9 @@
             android:letterSpacing="0"
             android:textSize="@dimen/roomkit_text_16"
             android:fontFamily="sans-serif-medium"
-            android:textColor="@color/roomkit_white"
+            android:textColor="@color/roomkit_button_text"
             android:enabled="false"
-            app:backgroundTint="@color/roomkit_text_primary"
+            app:backgroundTint="@color/roomkit_button_background"
             app:cornerRadius="@dimen/roomkit_size_16" />
 
     </LinearLayout>
